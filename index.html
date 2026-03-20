@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exponent Energy — Franchise Scaling Strategy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #F8F8F6;
+      --surface: #FFFFFF;
+      --elevated: #F0F0EE;
+      --dark: #111111;
+      --accent: #FFCC00;
+      --accent-dark: #E6B800;
+      --accent-dim: rgba(255,204,0,0.10);
+      --text: #0F0F0F;
+      --text-2: #555555;
+      --text-3: #999999;
+      --border: #E8E8E6;
+      --wave1: #FFCC00;
+      --wave2: #111111;
+      --wave3: #BBBBBB;
+      --danger-bg: #FEE2E2; --danger: #B91C1C;
+      --warn-bg: #FEF3C7; --warn: #92400E;
+      --ok-bg: #D1FAE5; --ok: #065F46;
+      --r: 12px; --r-sm: 8px;
+      --shadow: 0 1px 2px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+      --shadow-up: 0 8px 32px rgba(0,0,0,0.10);
+      --max: 1100px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+    /* TYPOGRAPHY */
+    h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+    h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+    h3 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+    p { color: var(--text-2); font-size: 0.93rem; line-height: 1.7; }
+    .lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+
+    /* LAYOUT */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 2rem; }
+
+    /* HEADER */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 3.5rem 0 0;
+      text-align: center;
+    }
+    .header-eyebrow {
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--text-3); margin-bottom: 1.25rem;
+    }
+    .site-header h1 { margin-bottom: 0.75rem; }
+    .site-header h1 em { color: var(--accent); font-style: italic; }
+    .header-sub {
+      color: var(--text-2); font-size: 0.98rem; max-width: 560px;
+      margin: 0 auto 2rem; line-height: 1.7;
+    }
+    .header-stats {
+      display: flex; justify-content: center; gap: 0; border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .hs {
+      padding: 1rem 1.75rem; text-align: center;
+      border-right: 1px solid var(--border); flex: 0 0 auto;
+    }
+    .hs:last-child { border-right: none; }
+    .hs-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); margin-bottom: 0.15rem; }
+    .hs-value { font-size: 0.92rem; font-weight: 700; color: var(--text); }
+
+    /* TAB BAR */
+    .tab-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto; overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-bar-inner {
+      max-width: var(--max); margin: 0 auto; padding: 0 1rem;
+      display: flex; align-items: stretch; gap: 0; min-width: max-content;
+    }
+    .stage-tab {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: none; border: none; border-bottom: 2px solid transparent;
+      font-family: inherit; font-size: 0.74rem; font-weight: 500;
+      color: var(--text-3); padding: 0.8rem 0.7rem;
+      cursor: pointer; transition: all 0.18s; white-space: nowrap;
+    }
+    .stage-tab:hover { color: var(--text); }
+    .stage-tab.active { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+    .stage-dot {
+      width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.58rem; font-weight: 800; flex-shrink: 0;
+      background: var(--elevated); color: var(--text-3);
+      transition: all 0.18s;
+    }
+    .stage-tab.active .stage-dot {
+      background: var(--accent); color: var(--dark);
+    }
+
+    /* CONTENT PANEL */
+    main { min-height: 70vh; }
+    .stage-panel { display: none; padding: 3rem 0 4rem; animation: fadeUp 0.3s ease; }
+    .stage-panel.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .stage-head { margin-bottom: 2.5rem; }
+    .stage-num {
+      font-size: clamp(3rem, 6vw, 5rem); font-weight: 800;
+      color: rgba(0,0,0,0.04); line-height: 1; letter-spacing: -0.04em;
+      margin-bottom: -0.5rem;
+    }
+    .stage-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 0.4rem; display: block; }
+    .stage-head h2 { margin-bottom: 0.55rem; }
+    .stage-head p { max-width: 540px; }
+
+    /* REUSABLE COMPONENTS */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1.65rem; box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s; }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-up); }
+    .card.yl { border-left: 3px solid var(--accent); border-radius: 0 var(--r) var(--r) 0; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+    /* Sub-tabs */
+    .sub-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 1.75rem; overflow-x: auto; }
+    .sub-tab {
+      background: none; border: none; font-family: inherit; font-size: 0.82rem;
+      font-weight: 600; color: var(--text-3); padding: 0.65rem 1.1rem;
+      cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px;
+      transition: all 0.18s; white-space: nowrap;
+    }
+    .sub-tab:hover { color: var(--text); }
+    .sub-tab.on { color: var(--text); border-bottom-color: var(--accent); }
+    .sub-panel { display: none; animation: fadeUp 0.2s ease; }
+    .sub-panel.on { display: block; }
+
+    /* Tables */
+    .tbl { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .tbl th { text-align: left; padding: 0.7rem 1rem; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-3); border-bottom: 2px solid var(--border); white-space: nowrap; }
+    .tbl td { padding: 0.82rem 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; color: var(--text); }
+    .tbl tr:last-child td { border-bottom: none; }
+    .tbl tr:hover td { background: var(--elevated); }
+    .tbl td.num { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .tbl td.hl { font-weight: 700; }
+
+    /* Model comparison table */
+    .mtbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .mtbl th { padding: 1.1rem 1.2rem; font-size: 0.76rem; font-weight: 700; border-bottom: 2px solid var(--border); text-align: center; position: relative; }
+    .mtbl th:first-child { text-align: left; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-3); font-weight: 600; }
+    .mtbl th.rec { background: var(--accent-dim); border-bottom-color: var(--accent); }
+    .rec-tag { position: absolute; top: 0; left: 50%; transform: translateX(-50%); font-size: 0.58rem; background: var(--accent); color: var(--dark); padding: 0.12rem 0.5rem; border-radius: 0 0 4px 4px; font-weight: 800; letter-spacing: 0.07em; white-space: nowrap; }
+    .mtbl td { padding: 0.8rem 1.2rem; border-bottom: 1px solid var(--border); color: var(--text-2); text-align: center; }
+    .mtbl td:first-child { text-align: left; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-3); white-space: nowrap; }
+    .mtbl td.rec { background: var(--accent-dim); color: var(--text); font-weight: 600; }
+    .mtbl tr:last-child td { border-bottom: none; }
+
+    /* Badges */
+    .badge { display: inline-flex; align-items: center; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.22rem 0.55rem; border-radius: 4px; white-space: nowrap; }
+    .bw1 { background: var(--accent); color: var(--dark); }
+    .bw2 { background: var(--dark); color: #fff; }
+    .bw3 { background: var(--elevated); color: var(--text-2); border: 1px solid var(--border); }
+    .bprime { background: #D1FAE5; color: #065F46; }
+    .bsel { background: #FEF9C3; color: #854D0E; }
+    .b-hi { background: var(--danger-bg); color: var(--danger); }
+    .b-med { background: var(--warn-bg); color: var(--warn); }
+    .b-crit { background: #450A0A; color: #FEE2E2; }
+
+    /* Quote */
+    .qblock { border-left: 3px solid var(--accent); padding: 1.1rem 1.4rem; background: var(--accent-dim); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+    .qblock blockquote { font-size: 0.97rem; font-style: italic; color: var(--text); line-height: 1.75; margin-bottom: 0.45rem; }
+    .qblock cite { font-size: 0.73rem; font-weight: 700; color: var(--text-3); font-style: normal; letter-spacing: 0.04em; }
+
+    /* Pills */
+    .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .pill { font-size: 0.76rem; font-weight: 600; padding: 0.35rem 0.8rem; border-radius: 100px; background: var(--elevated); color: var(--text-2); border: 1px solid var(--border); }
+    .pill.yl { background: var(--accent-dim); color: var(--text); border-color: rgba(255,204,0,0.3); }
+
+    /* Chart */
+    .chart-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1.5rem; }
+    .chart-box .ctitle { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-3); margin-bottom: 1.1rem; }
+
+    /* Flow diagram */
+    .flow { display: flex; align-items: stretch; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; }
+    .fstep { flex-shrink: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 0.9rem 1.1rem; text-align: center; min-width: 120px; }
+    .fstep .fi { font-size: 1.4rem; display: block; margin-bottom: 0.3rem; }
+    .fstep .fn { font-size: 0.82rem; font-weight: 700; }
+    .fstep .fa { font-size: 0.67rem; color: var(--text-3); margin-top: 0.15rem; }
+    .farrow { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 0.4rem; flex-shrink: 0; }
+    .farrow .al { font-size: 0.6rem; font-weight: 700; color: var(--accent-dark); letter-spacing: 0.05em; white-space: nowrap; margin-bottom: 1px; }
+    .farrow .aa { font-size: 1rem; color: var(--text-3); line-height: 1; }
+
+    /* Margin pipeline */
+    .mpipe { display: flex; border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+    .mstep { flex: 1; padding: 1.25rem 0.9rem; text-align: center; position: relative; }
+    .mstep:not(:last-child)::after { content: '\2192'; position: absolute; right: -0.6rem; top: 50%; transform: translateY(-50%); color: var(--text-3); font-size: 0.9rem; z-index: 1; }
+    .ms0 { background: var(--dark); color: #fff; }
+    .ms1 { background: var(--elevated); }
+    .ms2 { background: var(--accent-dim); }
+    .ms3 { background: #FFF0F0; }
+    .ms4 { background: var(--accent); }
+    .mstep .ml { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.55; margin-bottom: 0.2rem; }
+    .mstep .mv { font-size: 0.95rem; font-weight: 800; line-height: 1.2; }
+    .mstep .mp { font-size: 0.7rem; font-weight: 600; opacity: 0.6; margin-top: 0.1rem; }
+    .ms0 .ml, .ms0 .mv, .ms0 .mp { color: #fff; }
+    .ms4 .ml, .ms4 .mv, .ms4 .mp { color: var(--dark); }
+
+    /* Timeline */
+    .tl-wrap { display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
+    .tl-wrap::before { content: ''; position: absolute; top: 27px; left: 8%; right: 8%; height: 2px; background: linear-gradient(90deg, var(--wave1) 33%, var(--dark) 33%, var(--dark) 66%, var(--wave3) 66%); z-index: 0; }
+    .tl-phase { padding: 0 1rem; text-align: center; position: relative; }
+    .tl-dot { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; margin: 0 auto 1.25rem; position: relative; z-index: 1; border: 3px solid var(--bg); }
+    .tl-dot.w1 { background: var(--wave1); color: var(--dark); }
+    .tl-dot.w2 { background: var(--dark); color: #fff; }
+    .tl-dot.w3 { background: var(--elevated); color: var(--text-2); border-color: var(--border); }
+    .tl-phase .period { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent-dark); margin-bottom: 0.75rem; display: block; }
+    .tl-phase ul { list-style: none; text-align: left; margin-top: 1rem; }
+    .tl-phase li { font-size: 0.8rem; color: var(--text-2); padding: 0.38rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.45rem; align-items: baseline; }
+    .tl-phase li::before { content: '\2197'; color: var(--accent-dark); font-weight: 700; flex-shrink: 0; font-size: 0.75rem; }
+    .tl-phase li:last-child { border-bottom: none; }
+
+    /* KPI Grid */
+    .kpi-g { border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+    .kpi-head { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; }
+    .kpi-h { padding: 0.8rem 1.1rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .kpi-h.k0 { background: var(--dark); color: rgba(255,255,255,0.5); }
+    .kpi-h.k1 { background: var(--accent); color: var(--dark); }
+    .kpi-h.k2 { background: #222; color: rgba(255,255,255,0.7); }
+    .kpi-h.k3 { background: #444; color: rgba(255,255,255,0.6); }
+    .kpi-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; border-top: 1px solid var(--border); }
+    .kpi-c { padding: 0.8rem 1.1rem; font-size: 0.85rem; }
+    .kpi-c.lbl2 { color: var(--text-2); font-weight: 500; }
+    .kpi-c.val { font-weight: 700; text-align: center; }
+    .kpi-c.v1 { background: rgba(255,204,0,0.05); }
+
+    /* Partner funnel */
+    .pfunnel { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+    .pfunnel::before { content: ''; position: absolute; top: 24px; left: 0; right: 0; height: 1px; background: var(--border); z-index: 0; }
+    .pf-step { text-align: center; padding: 0 0.75rem; position: relative; z-index: 1; }
+    .pf-dot { width: 48px; height: 48px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; color: var(--dark); margin: 0 auto 0.85rem; }
+    .pf-step h4 { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .pf-step p { font-size: 0.72rem; color: var(--text-3); }
+    .pf-step .pf-period { font-size: 0.68rem; font-weight: 700; color: var(--accent-dark); margin-bottom: 0.3rem; display: block; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* India Map */
+    .map-wrap { position: relative; }
+    .india-svg { width: 100%; height: auto; }
+    .city-dot { cursor: pointer; transition: all 0.18s; }
+    .city-dot:hover { r: 7; }
+    .city-label { font-size: 9px; font-family: 'Inter', sans-serif; font-weight: 600; pointer-events: none; }
+    .map-tip { display: none; position: absolute; background: var(--dark); color: #fff; border-radius: var(--r-sm); padding: 0.7rem 1rem; font-size: 0.78rem; pointer-events: none; z-index: 20; min-width: 170px; box-shadow: 0 4px 24px rgba(0,0,0,0.25); }
+    .map-tip.show { display: block; }
+    .map-tip strong { display: block; font-weight: 700; margin-bottom: 0.2rem; }
+    .map-tip .tp-payback { color: var(--accent); font-weight: 700; font-size: 0.85rem; }
+    .map-tip .tp-note { color: rgba(255,255,255,0.45); font-size: 0.72rem; margin-top: 0.25rem; }
+
+    /* Recommendation (dark) */
+    .rec-dark { background: var(--dark); border-radius: var(--r); padding: 2.5rem; margin-top: 1rem; }
+    .rec-dark h2 { color: #fff; }
+    .rec-dark p { color: rgba(255,255,255,0.45); }
+    .rec-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--r); padding: 1.65rem; position: relative; overflow: hidden; }
+    .rec-num { font-size: 4rem; font-weight: 800; color: rgba(255,255,255,0.04); line-height: 1; margin-bottom: 0.3rem; letter-spacing: -0.05em; }
+    .rec-card h3 { color: #fff; font-size: 0.95rem; margin-bottom: 0.45rem; }
+    .rec-card p { color: rgba(255,255,255,0.45); font-size: 0.86rem; }
+    .rec-badge { position: absolute; top: 1.2rem; right: 1.2rem; }
+
+    /* Slider components */
+    .slider-group { margin-bottom: 1.25rem; }
+    .slider-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.35rem; }
+    .slider-label .sl-name { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+    .slider-label .sl-val { font-size: 0.88rem; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; min-width: 70px; text-align: right; }
+    input[type="range"] { width: 100%; height: 4px; -webkit-appearance: none; appearance: none; background: var(--border); border-radius: 2px; outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid var(--dark); cursor: pointer; }
+    input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid var(--dark); cursor: pointer; }
+    .output-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.5rem; }
+    .output-card { text-align: center; padding: 1.25rem 0.75rem; background: var(--accent-dim); border-radius: var(--r-sm); }
+    .output-card .ov { font-size: 1.3rem; font-weight: 800; color: var(--dark); font-variant-numeric: tabular-nums; }
+    .output-card .ol { margin-top: 0.2rem; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); }
+    .calc-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1.75rem; margin-bottom: 1.5rem; }
+    .calc-section h3 { margin-bottom: 1.25rem; font-size: 0.95rem; }
+    .model-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; margin-bottom: 1.25rem; }
+    .model-toggle button { background: var(--elevated); border: none; font-family: inherit; font-size: 0.76rem; font-weight: 600; color: var(--text-3); padding: 0.5rem 1rem; cursor: pointer; transition: all 0.15s; }
+    .model-toggle button.on { background: var(--accent); color: var(--dark); }
+
+    /* Stat block */
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+    .stat-block { text-align: center; padding: 0.85rem; background: var(--elevated); border-radius: var(--r-sm); }
+    .stat-block .sv { font-size: 1.1rem; font-weight: 800; color: var(--dark); }
+    .stat-block .sl { font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); margin-top: 0.15rem; }
+
+    /* Gantt chart */
+    .gantt { display:grid; grid-template-columns:140px repeat(6,1fr); gap:0; border:1px solid var(--border); border-radius:var(--r); overflow:hidden; font-size:0.78rem; }
+    .gantt-header { padding:0.6rem 0.75rem; font-size:0.65rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; color:var(--text-3); background:var(--elevated); border-bottom:1px solid var(--border); text-align:center; }
+    .gantt-header:first-child { text-align:left; }
+    .gantt-row-label { padding:0.65rem 0.75rem; font-weight:600; color:var(--text); background:var(--surface); border-bottom:1px solid var(--border); border-right:1px solid var(--border); display:flex; align-items:center; }
+    .gantt-cell { padding:0.45rem 0.25rem; border-bottom:1px solid var(--border); border-right:1px solid rgba(0,0,0,0.03); position:relative; display:flex; align-items:center; background:var(--surface); }
+    .gantt-cell:last-child { border-right:none; }
+    .gantt-bar { height:22px; border-radius:3px; width:100%; display:flex; align-items:center; justify-content:center; font-size:0.62rem; font-weight:700; letter-spacing:0.03em; }
+    .gantt-bar.w1 { background:var(--accent); color:var(--dark); }
+    .gantt-bar.w2 { background:var(--dark); color:#fff; }
+    .gantt-bar.w3 { background:#BBBBBB; color:#fff; }
+
+    /* Source tags */
+    .src-tag { display:inline-block; font-size:0.58rem; font-weight:600; letter-spacing:0.04em; color:var(--text-3); background:var(--elevated); border:1px solid var(--border); border-radius:3px; padding:0.12rem 0.45rem; margin-left:0.3rem; vertical-align:middle; }
+    .src-tag.primary { background:#EDE9FE; color:#5B21B6; border-color:#DDD6FE; }
+    .src-tag.assumption { background:#FEF3C7; color:#92400E; border-color:#FDE68A; }
+    .src-tag.vahan { background:#DBEAFE; color:#1E40AF; border-color:#BFDBFE; }
+    .src-tag.serc { background:#D1FAE5; color:#065F46; border-color:#A7F3D0; }
+    .src-tag.secondary { background:#F3F4F6; color:#374151; border-color:#D1D5DB; }
+
+    /* Footer */
+    footer { background: var(--dark); padding: 2.5rem 0; text-align: center; }
+    footer p { color: rgba(255,255,255,0.25); font-size: 0.76rem; }
+    footer strong { color: var(--accent); font-weight: 700; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .tl-wrap { grid-template-columns: 1fr; gap: 2rem; }
+      .tl-wrap::before { display: none; }
+      .pfunnel { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+      .output-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .wrap { padding: 0 1.25rem; }
+      .g2, .g3 { grid-template-columns: 1fr; }
+      .header-stats { flex-wrap: wrap; justify-content: center; }
+      .hs { border-bottom: 1px solid var(--border); flex: 0 0 auto; }
+      .flow { flex-direction: column; }
+      .mpipe { flex-direction: column; }
+      .mstep:not(:last-child)::after { display: none; }
+      .kpi-head, .kpi-row { grid-template-columns: 1fr 1fr; }
+      .kpi-h.k3, .kpi-c:nth-child(4) { display: none; }
+      .pfunnel { grid-template-columns: repeat(2, 1fr); }
+      .output-grid { grid-template-columns: 1fr 1fr; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-eyebrow">By Team Black &middot; Business Strategy Lab &middot; March 2026</div>
+    <h1>Franchise Scaling Strategy<br>for <em>Exponent Oto</em></h1>
+    <p class="header-sub">How should Exponent Energy design and execute a scalable franchising model for its 24-hour ICE-to-EV retrofit across Indian cities?</p>
+  </div>
+  <div class="header-stats">
+    <div class="hs"><div class="hs-label">TAM <span class="src-tag vahan" style="margin-left:0;">VAHAN</span></div><div class="hs-value">&#8377;1,60,573 Crore</div></div>
+    <div class="hs"><div class="hs-label">Target Cities</div><div class="hs-value">10 Cities &middot; 3 Waves</div></div>
+    <div class="hs"><div class="hs-label">Retrofit Cost <span class="src-tag primary" style="margin-left:0;">Primary</span></div><div class="hs-value">&#8377;1.7 Lakh</div></div>
+    <div class="hs"><div class="hs-label">Charge Time</div><div class="hs-value">15 Minutes</div></div>
+    <div class="hs"><div class="hs-label">Current Ops</div><div class="hs-value">Bengaluru &middot; 2,100+ EVs</div></div>
+  </div>
+</header>
+
+<!-- TAB BAR -->
+<div class="tab-bar" id="tabBar">
+  <div class="tab-bar-inner">
+    <button class="stage-tab active" data-stage="s1"><span class="stage-dot">1</span> Overview</button>
+    <button class="stage-tab" data-stage="s2"><span class="stage-dot">2</span> Approach</button>
+    <button class="stage-tab" data-stage="s3"><span class="stage-dot">3</span> States</button>
+    <button class="stage-tab" data-stage="s4"><span class="stage-dot">4</span> Cities</button>
+    <button class="stage-tab" data-stage="s5"><span class="stage-dot">5</span> Models</button>
+    <button class="stage-tab" data-stage="s6"><span class="stage-dot">6</span> Workshop</button>
+    <button class="stage-tab" data-stage="s7"><span class="stage-dot">7</span> Display</button>
+    <button class="stage-tab" data-stage="s8"><span class="stage-dot">8</span> E-Pump</button>
+    <button class="stage-tab" data-stage="s9"><span class="stage-dot">9</span> Financials</button>
+    <button class="stage-tab" data-stage="s10"><span class="stage-dot">10</span> Risks</button>
+    <button class="stage-tab" data-stage="s11"><span class="stage-dot">11</span> Roadmap</button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+
+<!-- ═══ TAB 1: COMPANY OVERVIEW ═══ -->
+<div class="stage-panel active" id="s1">
+  <div class="wrap">
+    <div class="stage-head">
+      <div class="stage-num">01</div>
+      <span class="stage-label">Company Overview</span>
+      <h2>Exponent Energy</h2>
+      <p>A full-stack energy-tech company with proprietary 0-100% charge in 15 minutes using standard LFP cells, without degrading battery life.</p>
+    </div>
+
+    <!-- Operations Stats -->
+    <div class="stat-grid" style="margin-bottom:2rem;">
+      <div class="stat-block"><div class="sv">150+</div><div class="sl">e^pumps Deployed</div></div>
+      <div class="stat-block"><div class="sv">2,100+</div><div class="sl">EVs on Road <span class="src-tag primary">Primary</span></div></div>
+      <div class="stat-block"><div class="sv">1M+</div><div class="sl">Charging Sessions</div></div>
+      <div class="stat-block"><div class="sv">4 Cities</div><div class="sl">Current Presence</div></div>
+    </div>
+
+    <!-- Technology Stack -->
+    <div class="lbl" style="display:block; margin-bottom:0.75rem;">The Technology Stack</div>
+    <div style="overflow-x:auto; margin-bottom:2rem;">
+      <table class="tbl" style="min-width:600px;">
+        <thead><tr><th>Component</th><th>Specification</th><th>Strategic Significance</th></tr></thead>
+        <tbody>
+          <tr><td class="hl">e^pack (Battery)</td><td>LFP cells, water-cooled, 5-year / 3,000-cycle warranty</td><td>Addresses operator's biggest fear: battery degradation</td></tr>
+          <tr><td class="hl">e^pump (Charger)</td><td>0-100% in 15 min; HVAC-based cooling; 1.5MW variant</td><td>15-min turnaround preserves driver earning time</td></tr>
+          <tr><td class="hl">e^plug (Connector)</td><td>Proprietary connector; OEM integration required</td><td>Technology lock-in and captive charging demand</td></tr>
+          <tr><td class="hl">Exponent Oto</td><td>Rs 1.7L, 24-hr conversion, 140-150 km range</td><td>Opens the massive ICE retrofit market</td></tr>
+          <tr><td class="hl">BaaS Model</td><td>15% margin on battery lease + 20% on charging fees</td><td>Recurring revenue that scales with fleet size</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="g2" style="align-items:start; gap:2rem;">
+      <!-- TAM Chart -->
+      <div>
+        <div class="chart-box" style="margin-bottom:1.5rem;">
+          <div class="ctitle">TAM &rarr; SAM &rarr; SOM Funnel</div>
+          <canvas id="tamChart" height="220"></canvas>
+        </div>
+        <div class="card" style="display:flex; gap:1.5rem; align-items:center; padding:1.25rem 1.5rem;">
+          <div style="text-align:center; flex-shrink:0;">
+            <div style="font-size:2rem; font-weight:800; color:var(--accent); letter-spacing:-0.03em;">57%</div>
+            <div class="lbl" style="margin-top:0.25rem;">of new 3W sales</div>
+          </div>
+          <div>
+            <p style="font-size:0.86rem; color:var(--text);">New 3W registrations are already majority-EV (FY 2024-25). Operators choosing ICE today face an increasingly hostile policy landscape. <span class="src-tag vahan">VAHAN FY 2024-25</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Competitive Landscape -->
+      <div>
+        <div class="lbl" style="display:block; margin-bottom:0.75rem;">Competitive Landscape</div>
+        <table class="tbl" style="font-size:0.82rem;">
+          <thead><tr><th>Competitor</th><th>Model</th><th>Exponent Advantage</th></tr></thead>
+          <tbody>
+            <tr><td class="hl">Mahindra Treo</td><td>New EV OEM</td><td>Oto is 3.4x cheaper; operator keeps vehicle</td></tr>
+            <tr><td class="hl">Bajaj RE Electric</td><td>New EV OEM</td><td>No retrofit path; new purchase cost</td></tr>
+            <tr><td class="hl">SUN Mobility</td><td>Battery swap</td><td>15-min fast charge eliminates swap logistics</td></tr>
+            <tr><td class="hl">Battery Smart</td><td>Battery swap</td><td>Captive network; no station sharing</td></tr>
+            <tr><td class="hl">RACEnergy</td><td>3W retrofit + swap</td><td>Fast-charge vs. swap; higher quality</td></tr>
+            <tr><td class="hl">Statiq</td><td>Public charging</td><td>Captive demand &mdash; not open market</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:1rem; font-size:0.8rem; padding:0.75rem 1rem; background:var(--accent-dim); border-radius:var(--r-sm); color:var(--text); font-style:italic;">No competitor replicates both 15-min rapid charging AND retrofit economics. The primary threat is operator inertia.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 2: APPROACH & FRAMEWORK ═══ -->
+<div class="stage-panel" id="s2">
+  <div class="wrap">
+    <div class="stage-head">
+      <div class="stage-num">02</div>
+      <span class="stage-label">Approach &amp; Framework</span>
+      <h2>Problem Statement &amp; Methodology</h2>
+      <p>A structured, hypothesis-driven approach to answering: where, how, and in what sequence should Exponent expand?</p>
+    </div>
+
+    <div class="qblock" style="margin-bottom:2rem; max-width:700px;">
+      <blockquote>"How should Exponent Energy design and execute a scalable franchising model for Exponent Oto across Indian cities, given varying market conditions, regulatory environments, and franchise partner availability?"</blockquote>
+      <cite>Core Research Question <span class="src-tag">Team Black, BSL 2026</span></cite>
+    </div>
+
+    <!-- Three Research Questions -->
+    <div class="g3" style="margin-bottom:2rem;">
+      <div class="card yl">
+        <div class="lbl" style="margin-bottom:0.5rem;">Question 1</div>
+        <h3 style="margin-bottom:0.35rem;">Market Prioritisation</h3>
+        <p style="font-size:0.85rem;">Which cities should Exponent enter first and why? Tier classification, regulatory tailwinds, operator density, competitive landscape.</p>
+      </div>
+      <div class="card yl">
+        <div class="lbl" style="margin-bottom:0.5rem;">Question 2</div>
+        <h3 style="margin-bottom:0.35rem;">Franchise Model Design</h3>
+        <p style="font-size:0.85rem;">What is the optimal franchise structure? Investment requirements, territory boundaries, support model, ideal partner profiles.</p>
+      </div>
+      <div class="card yl">
+        <div class="lbl" style="margin-bottom:0.5rem;">Question 3</div>
+        <h3 style="margin-bottom:0.35rem;">Unit Economics</h3>
+        <p style="font-size:0.85rem;">What are the franchise economics across city tiers, and at what scale does the model become self-sustaining?</p>
+      </div>
+    </div>
+
+    <!-- Why Franchise -->
+    <div class="qblock" style="margin-bottom:1.5rem; max-width:640px;">
+      <blockquote>"The biggest problem is distribution. So it's more of a distribution franchise, not a technical franchise."</blockquote>
+      <cite>&mdash; Insight from primary research (Exponent leadership interviews, Feb 2026) <span class="src-tag primary">Primary research</span></cite>
+    </div>
+    <div class="pills" style="margin-bottom:2.5rem;">
+      <span class="pill yl">Asset-light expansion</span>
+      <span class="pill yl">Local intelligence</span>
+      <span class="pill yl">Capital efficiency</span>
+      <span class="pill yl">Distribution, not technology</span>
+    </div>
+
+    <!-- Methodology Flow -->
+    <div class="lbl" style="display:block; margin-bottom:1rem;">Research Methodology</div>
+    <div class="flow" style="margin-bottom:2rem;">
+      <div class="fstep" style="flex:1;"><div class="fi">1</div><div class="fn">National Fleet Scan</div><div class="fa">VAHAN data &middot; 28 states</div></div>
+      <div class="farrow"><div class="al">500+ &rarr; 25</div><div class="aa">&rarr;</div></div>
+      <div class="fstep" style="flex:1;"><div class="fi">2</div><div class="fn">Viability Screen</div><div class="fa">Economics + RE filter</div></div>
+      <div class="farrow"><div class="al">25 &rarr; 15</div><div class="aa">&rarr;</div></div>
+      <div class="fstep" style="flex:1;"><div class="fi">3</div><div class="fn">Multi-Criteria Scoring</div><div class="fa">5 weighted dimensions</div></div>
+      <div class="farrow"><div class="al">15 &rarr; 10</div><div class="aa">&rarr;</div></div>
+      <div class="fstep" style="flex:1;"><div class="fi">4</div><div class="fn">Strategic Overlay</div><div class="fa">Wave assignment</div></div>
+    </div>
+
+    <!-- Seven Expansion Criteria -->
+    <div class="lbl" style="display:block; margin-bottom:0.75rem;">Seven Expansion Criteria</div>
+    <table class="tbl" style="margin-bottom:2rem;">
+      <thead><tr><th>#</th><th>Criterion</th><th>What It Measures</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="hl">Market Size &amp; Potential</td><td>Number of ICE 3-wheelers eligible for retrofit</td></tr>
+        <tr><td class="num">2</td><td class="hl">Price Arbitrage</td><td>CNG/petrol cost per km vs. electricity cost per km</td></tr>
+        <tr><td class="num">3</td><td class="hl">Policy &amp; Subsidies</td><td>State EV policy quality, retrofit incentives</td></tr>
+        <tr><td class="num">4</td><td class="hl">Electricity Pricing</td><td>Industrial/commercial tariff &mdash; affects charging economics</td></tr>
+        <tr><td class="num">5</td><td class="hl">Infrastructure Readiness</td><td>Existing EV infra, grid reliability, parking</td></tr>
+        <tr><td class="num">6</td><td class="hl">EV Penetration</td><td>Current EV rate &mdash; proxy for market readiness</td></tr>
+        <tr><td class="num">7</td><td class="hl">Total Cost of Ownership</td><td>Comparative TCO: CNG/petrol vs. Exponent Oto over 3 years</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Quantitative Scoring Framework -->
+    <div class="lbl" style="display:block; margin-bottom:0.75rem;">Quantitative Scoring Framework <span class="src-tag">Weighted scoring model</span></div>
+    <p style="font-size:0.85rem; margin-bottom:1rem;">The 7 qualitative criteria are operationalised into 5 scorable dimensions. Weights reflect Exponent's strategic priorities: market size drives volume, policy creates tailwinds, price arbitrage drives operator conversion.</p>
+    <div class="stat-grid" style="grid-template-columns:repeat(5,1fr); margin-bottom:1rem;">
+      <div class="stat-block" style="background:var(--accent-dim);"><div class="sv">wt 5</div><div class="sl">Market Size</div></div>
+      <div class="stat-block"><div class="sv">wt 4</div><div class="sl">Policy &amp; Subsidies</div></div>
+      <div class="stat-block"><div class="sv">wt 3</div><div class="sl">Price Arbitrage</div></div>
+      <div class="stat-block"><div class="sv">wt 2</div><div class="sl">Electricity Cost</div></div>
+      <div class="stat-block"><div class="sv">wt 1</div><div class="sl">EV Penetration</div></div>
+    </div>
+    <div style="padding:0.75rem 1rem; background:var(--elevated); border-radius:var(--r-sm); font-size:0.82rem; color:var(--text-2); margin-bottom:1.5rem;">
+      <strong>Formula:</strong> Total Score = (Market Size &times; 5) + (Policy &times; 4) + (Price Arbitrage &times; 3) + (Electricity &times; 2) + (EV Penetration &times; 1) &nbsp;|&nbsp; Each dimension scored on normalised scale. Maximum observed score: 26.29 (Delhi).
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 3: STATE SHORTLISTING ═══ -->
+<div class="stage-panel" id="s3">
+  <div class="wrap">
+    <div class="stage-head">
+      <div class="stage-num">03</div>
+      <span class="stage-label">State Shortlisting</span>
+      <h2>Top States for Expansion</h2>
+      <p>India's 13.3M three-wheelers are 76% ICE. We screened all 28 states + 8 UTs, eliminating those with &lt;100K ICE 3-wheelers. <span class="src-tag vahan">VAHAN FY 2024-25</span></p>
+    </div>
+
+    <!-- Scoring Weights -->
+    <div class="lbl" style="display:block; margin-bottom:0.75rem;">Scoring Dimensions &amp; Weights <span class="src-tag">Weighted scoring model</span></div>
+    <div class="stat-grid" style="grid-template-columns:repeat(5,1fr); margin-bottom:2rem;">
+      <div class="stat-block" style="background:var(--accent-dim);"><div class="sv">wt 5</div><div class="sl">Market Size</div></div>
+      <div class="stat-block"><div class="sv">wt 4</div><div class="sl">Policy &amp; Subsidies</div></div>
+      <div class="stat-block"><div class="sv">wt 3</div><div class="sl">Price Arbitrage</div></div>
+      <div class="stat-block"><div class="sv">wt 2</div><div class="sl">Electricity Cost</div></div>
+      <div class="stat-block"><div class="sv">wt 1</div><div class="sl">EV Penetration</div></div>
+    </div>
+
+    <!-- State Ranking Table — Full 18 States -->
+    <div class="lbl" style="display:block; margin-bottom:0.75rem;">18-State Weighted Ranking <span class="src-tag vahan">VAHAN FY 2024-25</span> <span class="src-tag serc">SERC Tariff Orders</span></div>
+    <div style="overflow-x:auto; margin-bottom:2rem;">
+      <table class="tbl" style="min-width:900px; font-size:0.8rem;">
+        <thead><tr><th>Rank</th><th>State</th><th>Total 3W</th><th>ICE Fleet</th><th>EV Fleet</th><th>Elec. Cost (&#8377;/kWh)</th><th>Mkt Size (wt 5)</th><th>EV Pen (wt 1)</th><th>Price Arb (wt 3)</th><th>Policy (wt 4)</th><th>Total</th><th>Target City</th></tr></thead>
+        <tbody>
+          <tr style="background:rgba(255,204,0,0.06);"><td class="num">1</td><td class="hl">Delhi</td><td class="num">6,11,540</td><td class="num">3,49,312</td><td class="num">2,61,447</td><td class="num">4.50</td><td class="num">2.645</td><td class="num">0.824</td><td class="num">5.0</td><td class="num">3.24</td><td class="num hl">26.29</td><td>Delhi</td></tr>
+          <tr style="background:rgba(255,204,0,0.06);"><td class="num">2</td><td class="hl">Uttar Pradesh</td><td class="num">19,85,345</td><td class="num">7,93,001</td><td class="num">11,91,743</td><td class="num">7.70</td><td class="num">5.0</td><td class="num">1.0</td><td class="num">4.0</td><td class="num">2.05</td><td class="num hl">24.65</td><td>Lucknow, Kanpur</td></tr>
+          <tr style="background:rgba(255,204,0,0.06);"><td class="num">3</td><td class="hl">Maharashtra</td><td class="num">12,08,941</td><td class="num">11,52,553</td><td class="num">56,029</td><td class="num">6.09</td><td class="num">4.705</td><td class="num">0.235</td><td class="num">5.0</td><td class="num">2.16</td><td class="num hl">21.94</td><td>Mumbai (Thane)</td></tr>
+          <tr style="background:rgba(255,204,0,0.06);"><td class="num">4</td><td class="hl">Rajasthan</td><td class="num">4,31,825</td><td class="num">2,99,167</td><td class="num">1,32,614</td><td class="num">6.00</td><td class="num">2.06</td><td class="num">0.588</td><td class="num">3.0</td><td class="num">4.0</td><td class="num hl">21.63</td><td>Jaipur</td></tr>
+          <tr style="background:rgba(255,204,0,0.06);"><td class="num">5</td><td class="hl">Madhya Pradesh</td><td class="num">4,69,743</td><td class="num">3,45,314</td><td class="num">1,24,298</td><td class="num">6.79</td><td class="num">2.355</td><td class="num">0.529</td><td class="num">3.0</td><td class="num">3.46</td><td class="num hl">20.05</td><td>&mdash;</td></tr>
+          <tr style="background:rgba(255,204,0,0.06);"><td class="num">6</td><td class="hl">Bihar</td><td class="num">9,31,957</td><td class="num">5,53,437</td><td class="num">3,73,580</td><td class="num">8.72</td><td class="num">3.235</td><td class="num">0.765</td><td class="num">3.0</td><td class="num">0.0</td><td class="num hl">18.72</td><td>Patna</td></tr>
+          <tr style="background:rgba(255,204,0,0.06);"><td class="num">7</td><td class="hl">West Bengal</td><td class="num">4,09,248</td><td class="num">2,46,225</td><td class="num">1,62,765</td><td class="num">6.00</td><td class="num">1.765</td><td class="num">0.706</td><td class="num">3.0</td><td class="num">0.0</td><td class="num hl">18.03</td><td>&mdash;</td></tr>
+          <tr style="background:rgba(255,204,0,0.06);"><td class="num">8</td><td class="hl">Gujarat</td><td class="num">11,06,037</td><td class="num">10,89,821</td><td class="num">15,816</td><td class="num">4.10</td><td class="num">3.825</td><td class="num">0.0</td><td class="num">5.0</td><td class="num">1.51</td><td class="num hl">17.77</td><td>Ahmedabad</td></tr>
+          <tr style="background:rgba(255,204,0,0.06);"><td class="num">9</td><td class="hl">Haryana</td><td class="num">3,53,746</td><td class="num">2,61,835</td><td class="num">91,791</td><td class="num">6.62</td><td class="num">1.47</td><td class="num">0.471</td><td class="num">3.0</td><td class="num">1.19</td><td class="num hl">16.82</td><td>&mdash;</td></tr>
+          <tr style="background:rgba(255,204,0,0.06);"><td class="num">10</td><td class="hl">Tamil Nadu</td><td class="num">7,13,686</td><td class="num">6,78,753</td><td class="num">34,781</td><td class="num">8.00</td><td class="num">2.94</td><td class="num">0.294</td><td class="num">4.0</td><td class="num">1.41</td><td class="num hl">16.05</td><td>Chennai</td></tr>
+          <tr><td class="num">11</td><td>Punjab</td><td class="num">1,83,510</td><td class="num">1,13,371</td><td class="num">64,023</td><td class="num">6.28</td><td class="num">0.59</td><td class="num">0.647</td><td class="num">4.0</td><td class="num">0.0</td><td class="num">15.69</td><td>&mdash;</td></tr>
+          <tr><td class="num">12</td><td>Odisha</td><td class="num">3,40,767</td><td class="num">3,17,835</td><td class="num">22,099</td><td class="num">5.00</td><td class="num">1.175</td><td class="num">0.353</td><td class="num">3.0</td><td class="num">3.89</td><td class="num">15.61</td><td>&mdash;</td></tr>
+          <tr><td class="num">13</td><td>Karnataka</td><td class="num">11,86,288</td><td class="num">11,30,952</td><td class="num">32,221</td><td class="num">4.50</td><td class="num">4.41</td><td class="num">0.176</td><td class="num">2.0</td><td class="num">2.38</td><td class="num">15.60</td><td>Bengaluru (HQ)</td></tr>
+          <tr><td class="num">14</td><td>Jharkhand</td><td class="num">3,33,780</td><td class="num">2,54,694</td><td class="num">67,724</td><td class="num">6.00</td><td class="num">0.88</td><td class="num">0.412</td><td class="num">1.0</td><td class="num">2.05</td><td class="num">13.88</td><td>&mdash;</td></tr>
+          <tr><td class="num">15</td><td>Kerala</td><td class="num">11,29,635</td><td class="num">11,07,010</td><td class="num">20,700</td><td class="num">7.15</td><td class="num">4.12</td><td class="num">0.118</td><td class="num">4.0</td><td class="num">0.0</td><td class="num">13.77</td><td>&mdash;</td></tr>
+          <tr><td class="num">16</td><td>Andhra Pradesh</td><td class="num">9,41,344</td><td class="num">9,27,297</td><td class="num">13,811</td><td class="num">6.70</td><td class="num">3.53</td><td class="num">0.059</td><td class="num">3.0</td><td class="num">2.16</td><td class="num">13.19</td><td>Visakhapatnam</td></tr>
+          <tr><td class="num">17</td><td>Chhattisgarh</td><td class="num">1,17,859</td><td class="num">66,462</td><td class="num">51,369</td><td class="num">5.00</td><td class="num">0.295</td><td class="num">0.882</td><td class="num">1.0</td><td class="num">0.65</td><td class="num">10.91</td><td>&mdash;</td></tr>
+          <tr><td class="num">18</td><td>Chandigarh</td><td class="num">22,183</td><td class="num">11,014</td><td class="num">11,169</td><td class="num">3.60</td><td class="num">0.0</td><td class="num">0.941</td><td class="num">2.0</td><td class="num">2.49</td><td class="num">9.88</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-size:0.8rem; padding:0.75rem 1rem; background:var(--accent-dim); border-radius:var(--r-sm); color:var(--text); font-style:italic;">Top 10 states (highlighted) proceed to city-level analysis. States ranked by weighted composite score across 5 dimensions. Top 10 account for 79% of the total ICE 3W opportunity.</p>
+  </div>
+</div>
+
+<!-- ═══ TAB 4: CITY SHORTLISTING ═══ -->
+<div class="stage-panel" id="s4">
+  <div class="wrap">
+    <div class="stage-head">
+      <div class="stage-num">04</div>
+      <span class="stage-label">City Shortlisting</span>
+      <h2>Top 10 Cities &amp; Wave Assignment</h2>
+      <p>Cities scored on 5 weighted criteria: Market Size (wt 5), Policy &amp; Subsidies (wt 4), Price Arbitrage (wt 3), Electricity Cost (wt 2), EV Penetration (wt 1).</p>
+    </div>
+
+    <div class="g2" style="align-items:start; gap:2rem;">
+      <!-- India Map -->
+      <div class="map-wrap card" style="padding:1rem; position:relative;">
+        <div class="lbl" style="margin-bottom:0.75rem; display:block; padding:0 0.5rem;">City Map &mdash; Hover for Details</div>
+        <svg class="india-svg" viewBox="0 0 400 460" fill="none" xmlns="http://www.w3.org/2000/svg" id="indiaMap">
+          <path d="M 158,12 C 178,6 210,4 238,14 L 280,30 L 325,52 L 362,82 L 378,118 L 375,150 L 358,168 L 372,186 L 392,205 L 386,235 L 365,252 L 338,260 L 310,268 L 290,280 L 275,305 C 268,318 258,295 245,315 L 228,345 L 212,385 L 196,420 L 178,450 L 160,447 L 143,428 L 125,400 L 108,368 L 92,338 L 76,312 L 60,286 L 44,258 L 30,228 L 18,200 L 10,172 L 8,146 L 12,118 L 22,92 L 38,70 L 60,52 L 88,36 L 120,22 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1.5"/>
+          <!-- Wave 1 -->
+          <circle class="city-dot" cx="208" cy="150" r="6" fill="#FFCC00" stroke="#fff" stroke-width="2" data-city="Lucknow" data-wave="1" data-payback="~31 months" data-driver="NGT deadline 2026-27 + petrol economics"/>
+          <text class="city-label" x="216" y="148" fill="#555" text-anchor="start">Lucknow</text>
+          <circle class="city-dot" cx="196" cy="164" r="6" fill="#FFCC00" stroke="#fff" stroke-width="2" data-city="Kanpur" data-wave="1" data-payback="~31 months" data-driver="Worst AQI in India (300-400+), NGT pressure"/>
+          <circle class="city-dot" cx="172" cy="308" r="6" fill="#FFCC00" stroke="#fff" stroke-width="2" data-city="Hyderabad" data-wave="1" data-payback="~27.5 months" data-driver="Best subsidy (15%) + lowest tariff Rs 5-6/kWh"/>
+          <text class="city-label" x="180" y="306" fill="#555" text-anchor="start">Hyderabad</text>
+          <!-- Wave 2 -->
+          <circle class="city-dot" cx="255" cy="155" r="5" fill="#222" stroke="#fff" stroke-width="2" data-city="Patna" data-wave="2" data-payback="~44.7 months" data-driver="Massive Bihar petrol fleet, emerging regulatory pressure"/>
+          <text class="city-label" x="263" y="153" fill="#555" text-anchor="start">Patna</text>
+          <circle class="city-dot" cx="190" cy="368" r="5" fill="#222" stroke="#fff" stroke-width="2" data-city="Chennai" data-wave="2" data-payback="~37.8 months" data-driver="Large petrol fleet; TN EV Policy 2023"/>
+          <text class="city-label" x="198" y="366" fill="#555" text-anchor="start">Chennai</text>
+          <circle class="city-dot" cx="68" cy="222" r="5" fill="#222" stroke="#fff" stroke-width="2" data-city="Ahmedabad" data-wave="2" data-payback="~40.5 months" data-driver="Gujarat EV policy + franchise partner supply"/>
+          <text class="city-label" x="36" y="218" fill="#555" text-anchor="end">Ahmedabad</text>
+          <circle class="city-dot" cx="248" cy="298" r="5" fill="#222" stroke="#fff" stroke-width="2" data-city="Visakhapatnam" data-wave="2" data-payback="~32 months" data-driver="Favorable AP tariff Rs 5.5-6.5/kWh; port city"/>
+          <text class="city-label" x="256" y="296" fill="#555" text-anchor="start">Vizag</text>
+          <!-- Wave 3 -->
+          <circle class="city-dot" cx="155" cy="128" r="5" fill="#BBBBBB" stroke="#fff" stroke-width="2" data-city="Delhi" data-wave="3" data-payback="80+ months" data-driver="Strongest policy but CNG economics kill early ROI"/>
+          <text class="city-label" x="162" y="126" fill="#999" text-anchor="start">Delhi</text>
+          <circle class="city-dot" cx="110" cy="152" r="5" fill="#BBBBBB" stroke="#fff" stroke-width="2" data-city="Jaipur" data-wave="3" data-payback="~44.7 months" data-driver="Rajasthan gateway; moderate economics"/>
+          <text class="city-label" x="86" y="150" fill="#999" text-anchor="end">Jaipur</text>
+          <circle class="city-dot" cx="62" cy="282" r="5" fill="#BBBBBB" stroke="#fff" stroke-width="2" data-city="Mumbai" data-wave="3" data-payback="~48.4 months" data-driver="Enter via Thane/Navi Mumbai; inner-city RE prohibitive"/>
+          <text class="city-label" x="54" y="280" fill="#999" text-anchor="end">Mumbai</text>
+          <!-- Legend -->
+          <circle cx="16" cy="420" r="5" fill="#FFCC00" stroke="#fff" stroke-width="1.5"/>
+          <text x="26" y="424" font-size="9" font-family="Inter,sans-serif" font-weight="700" fill="#555">Wave 1</text>
+          <circle cx="16" cy="435" r="5" fill="#222" stroke="#fff" stroke-width="1.5"/>
+          <text x="26" y="439" font-size="9" font-family="Inter,sans-serif" font-weight="700" fill="#555">Wave 2</text>
+          <circle cx="16" cy="450" r="5" fill="#BBBBBB" stroke="#fff" stroke-width="1.5"/>
+          <text x="26" y="454" font-size="9" font-family="Inter,sans-serif" font-weight="700" fill="#555">Wave 3</text>
+        </svg>
+        <div class="map-tip" id="mapTip">
+          <strong id="tipCity"></strong>
+          <span class="tp-payback" id="tipPayback"></span>
+          <div class="tp-note" id="tipDriver"></div>
+        </div>
+      </div>
+
+      <!-- Right: Wave tabs + Payback chart -->
+      <div>
+        <div class="sub-tabs">
+          <button class="sub-tab on" data-sub="wave1">Wave 1 &mdash; Launch</button>
+          <button class="sub-tab" data-sub="wave2">Wave 2 &mdash; Scale</button>
+          <button class="sub-tab" data-sub="wave3">Wave 3 &mdash; Expand</button>
+        </div>
+
+        <div class="sub-panel on" id="wave1">
+          <div style="font-size:0.72rem; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:0.07em; margin-bottom:1rem;">Q1&ndash;Q2 2026 &middot; 3 Cities</div>
+          <div style="display:grid; gap:0.85rem;">
+            <div class="card" style="display:flex; justify-content:space-between; align-items:start; gap:1rem; padding:1.25rem 1.5rem;"><div><h3>Lucknow</h3><p style="font-size:0.8rem; margin-top:0.2rem;">NGT compliance deadline 2026-27 + petrol economics + affordable real estate. UP cluster with Kanpur.</p></div><div style="text-align:right; flex-shrink:0;"><div style="font-size:1.2rem; font-weight:800; color:var(--accent-dark);">31 mo</div><div class="lbl">Payback</div></div></div>
+            <div class="card" style="display:flex; justify-content:space-between; align-items:start; gap:1rem; padding:1.25rem 1.5rem;"><div><h3>Kanpur</h3><p style="font-size:0.8rem; margin-top:0.2rem;">Worst AQI in India (300-400+). Paired with Lucknow &mdash; shared franchise partner, shared urgency.</p></div><div style="text-align:right; flex-shrink:0;"><div style="font-size:1.2rem; font-weight:800; color:var(--accent-dark);">31 mo</div><div class="lbl">Payback</div></div></div>
+            <div class="card" style="display:flex; justify-content:space-between; align-items:start; gap:1rem; padding:1.25rem 1.5rem;"><div><h3>Hyderabad</h3><p style="font-size:0.8rem; margin-top:0.2rem;">Best subsidy in India (Telangana 15%) + lowest electricity tariff (Rs 5-6/kWh) + large fleet.</p></div><div style="text-align:right; flex-shrink:0;"><div style="font-size:1.2rem; font-weight:800; color:var(--accent-dark);">27.5 mo</div><div class="lbl">Payback</div></div></div>
+          </div>
+        </div>
+
+        <div class="sub-panel" id="wave2">
+          <div style="font-size:0.72rem; font-weight:700; color:var(--text-3); text-transform:uppercase; letter-spacing:0.07em; margin-bottom:1rem;">Q3 2026&ndash;Q1 2027 &middot; 4 Cities</div>
+          <div style="display:grid; gap:0.85rem;">
+            <div class="card" style="display:flex; justify-content:space-between; align-items:start; gap:1rem; padding:1.25rem 1.5rem;"><div><h3>Visakhapatnam</h3><p style="font-size:0.8rem; margin-top:0.2rem;">Favorable AP tariff (Rs 5.5-6.5/kWh). Port city advantage.</p></div><div style="text-align:right; flex-shrink:0;"><div style="font-size:1.2rem; font-weight:800;">32 mo</div><div class="lbl">Payback</div></div></div>
+            <div class="card" style="display:flex; justify-content:space-between; align-items:start; gap:1rem; padding:1.25rem 1.5rem;"><div><h3>Chennai</h3><p style="font-size:0.8rem; margin-top:0.2rem;">Large petrol fleet; automotive ecosystem; TN EV Policy 2023.</p></div><div style="text-align:right; flex-shrink:0;"><div style="font-size:1.2rem; font-weight:800;">37.8 mo</div><div class="lbl">Payback</div></div></div>
+            <div class="card" style="display:flex; justify-content:space-between; align-items:start; gap:1rem; padding:1.25rem 1.5rem;"><div><h3>Ahmedabad</h3><p style="font-size:0.8rem; margin-top:0.2rem;">Franchise partner supply; Gujarat policy; industrial business culture.</p></div><div style="text-align:right; flex-shrink:0;"><div style="font-size:1.2rem; font-weight:800;">40.5 mo</div><div class="lbl">Payback</div></div></div>
+            <div class="card" style="display:flex; justify-content:space-between; align-items:start; gap:1rem; padding:1.25rem 1.5rem;"><div><h3>Patna</h3><p style="font-size:0.8rem; margin-top:0.2rem;">Massive Bihar petrol fleet. Economics-led with emerging regulatory pressure.</p></div><div style="text-align:right; flex-shrink:0;"><div style="font-size:1.2rem; font-weight:800;">44.7 mo</div><div class="lbl">Payback</div></div></div>
+          </div>
+        </div>
+
+        <div class="sub-panel" id="wave3">
+          <div style="font-size:0.72rem; font-weight:700; color:var(--text-3); text-transform:uppercase; letter-spacing:0.07em; margin-bottom:1rem;">Q2 2027+ &middot; 3 Cities &middot; Complex Entry</div>
+          <div style="display:grid; gap:0.85rem;">
+            <div class="card" style="display:flex; justify-content:space-between; align-items:start; gap:1rem; padding:1.25rem 1.5rem;"><div><h3>Delhi</h3><p style="font-size:0.8rem; margin-top:0.2rem;">Strongest policy in India. But CNG payback is 80+ months &mdash; pitch fails until CNG prices rise.</p></div><div style="text-align:right; flex-shrink:0;"><div style="font-size:1.2rem; font-weight:800; color:var(--danger);">80+ mo</div><div class="lbl">Payback</div></div></div>
+            <div class="card" style="display:flex; justify-content:space-between; align-items:start; gap:1rem; padding:1.25rem 1.5rem;"><div><h3>Jaipur</h3><p style="font-size:0.8rem; margin-top:0.2rem;">Rajasthan gateway. Expand to Jodhpur/Kota after.</p></div><div style="text-align:right; flex-shrink:0;"><div style="font-size:1.2rem; font-weight:800;">44.7 mo</div><div class="lbl">Payback</div></div></div>
+            <div class="card" style="display:flex; justify-content:space-between; align-items:start; gap:1rem; padding:1.25rem 1.5rem;"><div><h3>Mumbai</h3><p style="font-size:0.8rem; margin-top:0.2rem;">Enter via Thane/Navi Mumbai suburbs. Inner-city RE prohibitive.</p></div><div style="text-align:right; flex-shrink:0;"><div style="font-size:1.2rem; font-weight:800;">48.4 mo</div><div class="lbl">Payback</div></div></div>
+          </div>
+        </div>
+
+        <div class="chart-box" style="margin-top:1.5rem;">
+          <div class="ctitle">Operator Payback Period by City (months)</div>
+          <canvas id="paybackChart" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 5: REVENUE MODELS OVERVIEW ═══ -->
+<div class="stage-panel" id="s5">
+  <div class="wrap">
+    <div class="stage-head">
+      <div class="stage-num">05</div>
+      <span class="stage-label">Revenue Models</span>
+      <h2>Three Franchise Streams</h2>
+      <p>Every city deployment requires three functional elements working together. Each can be franchised independently or bundled.</p>
+    </div>
+
+    <!-- Three Building Blocks -->
+    <div class="g3" style="margin-bottom:2rem;">
+      <div class="card" style="text-align:center; border-top:3px solid var(--accent);">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">&#9881;</div>
+        <h3 style="margin-bottom:0.3rem;">Workshop</h3>
+        <div class="lbl" style="margin-bottom:0.5rem;">Retrofit Center</div>
+        <p style="font-size:0.84rem;">Converts ICE autos to electric in 24 hours. Core revenue engine &mdash; the product delivery arm. <span class="src-tag primary">Primary</span></p>
+      </div>
+      <div class="card" style="text-align:center; border-top:3px solid var(--dark);">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">&#9733;</div>
+        <h3 style="margin-bottom:0.3rem;">Display Store</h3>
+        <div class="lbl" style="margin-bottom:0.5rem;">Lead Generation</div>
+        <p style="font-size:0.84rem;">Small branded locations near auto stands. Solve the awareness gap &mdash; most operators have never heard of EV retrofit.</p>
+      </div>
+      <div class="card" style="text-align:center; border-top:3px solid #16A34A;">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">&#9889;</div>
+        <h3 style="margin-bottom:0.3rem;">e^pump Station</h3>
+        <div class="lbl" style="margin-bottom:0.5rem;">Charging Network</div>
+        <p style="font-size:0.84rem;">Captive 15-min charging. Must be deployed BEFORE retrofits begin &mdash; without it, the product fails. <span class="src-tag primary">Primary</span></p>
+      </div>
+    </div>
+
+    <!-- Flow: How they connect -->
+    <div class="lbl" style="display:block; margin-bottom:1rem;">How They Work Together</div>
+    <div class="flow" style="margin-bottom:2.5rem;">
+      <div class="fstep" style="flex:1; border-color:var(--dark);"><div class="fi">&#9733;</div><div class="fn">Display Store</div><div class="fa">Captures leads</div></div>
+      <div class="farrow"><div class="al">CRM tag</div><div class="aa">&rarr;</div></div>
+      <div class="fstep" style="flex:1; border-color:var(--accent);"><div class="fi">&#9881;</div><div class="fn">Workshop</div><div class="fa">Performs retrofit</div></div>
+      <div class="farrow"><div class="al">Drives to</div><div class="aa">&rarr;</div></div>
+      <div class="fstep" style="flex:1; border-color:#16A34A;"><div class="fi">&#9889;</div><div class="fn">e^pump</div><div class="fa">Daily charging</div></div>
+      <div class="farrow"><div class="al">Recurring</div><div class="aa">&rarr;</div></div>
+      <div class="fstep" style="flex:1; background:var(--accent-dim); border-color:var(--accent);"><div class="fi">&#8634;</div><div class="fn">Referrals</div><div class="fa">Social proof loop</div></div>
+    </div>
+
+    <!-- Bundled Master Franchise -->
+    <div class="lbl" style="display:block; margin-bottom:1rem;">Bundled Master Franchise <span class="src-tag">Unit economics model</span></div>
+    <div class="g2">
+      <div class="card" style="border:2px solid var(--accent);">
+        <div class="lbl" style="margin-bottom:0.5rem; color:var(--accent-dark);">Tier 2 &mdash; Lucknow / Kanpur / Patna / Jaipur / Vizag</div>
+        <table class="tbl" style="font-size:0.84rem; margin-bottom:1rem;">
+          <thead><tr><th>Component</th><th>Model</th><th>Investment</th></tr></thead>
+          <tbody>
+            <tr><td>Workshop</td><td>Standard</td><td class="num">Rs 15-20L</td></tr>
+            <tr><td>Display Stores x 2</td><td>Micro Store</td><td class="num">Rs 3.5-5.5L</td></tr>
+            <tr><td>e^Pumps x 5</td><td>FICO</td><td class="num">Rs 40-50L</td></tr>
+            <tr><td>Territory + WC</td><td>&mdash;</td><td class="num">Rs 10-13L</td></tr>
+            <tr><td style="font-weight:700;">Total</td><td></td><td class="num hl">Rs 65-96L</td></tr>
+          </tbody>
+        </table>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; text-align:center; padding:1rem; background:var(--accent-dim); border-radius:var(--r-sm);">
+          <div><div style="font-size:1.2rem; font-weight:800; color:var(--dark);">Rs 4.5L</div><div class="lbl">Monthly Profit</div></div>
+          <div><div style="font-size:1.2rem; font-weight:800; color:var(--dark);">18 mo</div><div class="lbl">Payback</div></div>
+          <div><div style="font-size:1.2rem; font-weight:800; color:var(--dark);">32-37%</div><div class="lbl">IRR</div></div>
+        </div>
+      </div>
+      <div class="card" style="border:2px solid var(--dark);">
+        <div class="lbl" style="margin-bottom:0.5rem;">Tier 1 &mdash; Hyderabad / Delhi</div>
+        <table class="tbl" style="font-size:0.84rem; margin-bottom:1rem;">
+          <thead><tr><th>Component</th><th>Model</th><th>Investment</th></tr></thead>
+          <tbody>
+            <tr><td>Workshop</td><td>Premium</td><td class="num">Rs 35-45L</td></tr>
+            <tr><td>Display x 3</td><td>2 Micro + 1 Experience</td><td class="num">Rs 9-11L</td></tr>
+            <tr><td>e^Pumps x 8</td><td>5 FICO + 3 Full-Stack</td><td class="num">Rs 85-105L</td></tr>
+            <tr><td>Territory Fee</td><td>&mdash;</td><td class="num">Rs 8-10L</td></tr>
+            <tr><td style="font-weight:700;">Total</td><td></td><td class="num hl">Rs 1.4-1.7 Cr</td></tr>
+          </tbody>
+        </table>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; text-align:center; padding:1rem; background:var(--elevated); border-radius:var(--r-sm);">
+          <div><div style="font-size:1.2rem; font-weight:800;">Rs 16.7L</div><div class="lbl">Monthly Profit</div></div>
+          <div><div style="font-size:1.2rem; font-weight:800;">9 mo</div><div class="lbl">Payback</div></div>
+          <div><div style="font-size:1.2rem; font-weight:800;">55-65%</div><div class="lbl">IRR</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How We Built These Models -->
+    <div class="card" style="margin-top:2rem; border-top:3px solid var(--accent);">
+      <h3 style="margin-bottom:1rem;">How We Built These Models</h3>
+      <div class="g2" style="align-items:start;">
+        <div>
+          <div class="lbl" style="margin-bottom:0.5rem;">Primary Research Basis <span class="src-tag primary">Primary research</span></div>
+          <p style="font-size:0.84rem;">All CAPEX, OPEX, and commission structures are based on two primary research sessions with Exponent Energy leadership (Feb 24 &amp; Mar 11, 2026) and a Bengaluru site visit (Feb 22, 2026).</p>
+          <div style="margin-top:0.75rem; font-size:0.82rem; display:grid; gap:0.3rem;">
+            <div><strong>Display Store CAPEX:</strong> &#8377;4-5L &nbsp;|&nbsp; <strong>Charging Station:</strong> ~&#8377;12L landed</div>
+            <div><strong>Workshop:</strong> &#8377;30-35L average &nbsp;|&nbsp; <strong>Commission:</strong> &#8377;10-15K per deal</div>
+            <div><strong>Payback:</strong> ~3-4 years &nbsp;|&nbsp; <strong>Blended return:</strong> ~18% across 4 years</div>
+          </div>
+        </div>
+        <div>
+          <div class="lbl" style="margin-bottom:0.5rem;">Industry Benchmarks Studied <span class="src-tag secondary">Secondary research</span></div>
+          <table class="tbl" style="font-size:0.78rem;">
+            <thead><tr><th>Benchmark</th><th>What We Used</th><th>Why Comparable</th></tr></thead>
+            <tbody>
+              <tr><td class="hl">Ather Space</td><td>Display Store format</td><td>Same problem: EV awareness for skeptical buyers</td></tr>
+              <tr><td class="hl">Battery Smart / Sun Mobility</td><td>Station CAPEX, economics</td><td>Captive energy networks for commercial EVs, similar throughput</td></tr>
+              <tr><td class="hl">HPCL/BPCL petrol pump</td><td>Full-Stack franchise model</td><td>Location-dependent ROI, captive daily demand, similar tenure</td></tr>
+              <tr><td class="hl">Tata Power Solar FICO</td><td>Guaranteed-return structure</td><td>Same instrument: investor capital, operator guarantees fixed IRR</td></tr>
+              <tr><td class="hl">Bajaj/TVS service centers</td><td>Workshop CAPEX, territory</td><td>Automotive service franchise in Tier 2, similar CAPEX range</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 6: WORKSHOP ═══ -->
+<div class="stage-panel" id="s6">
+  <div class="wrap">
+    <div class="stage-head">
+      <div class="stage-num">06</div>
+      <span class="stage-label">Workshop Model</span>
+      <h2>Retrofit Centers</h2>
+      <p>The franchise exists to solve distribution, not operations. Technical training takes 2-4 weeks. Reaching operators requires deep local relationships.</p>
+    </div>
+
+    <div class="qblock" style="margin-bottom:1.75rem;">
+      <blockquote>"Exponent is NOT franchising technical know-how. Technical know-how is hardly Rs 3-4 thousand. The biggest problem is distribution."</blockquote>
+      <cite>&mdash; Based on primary research &mdash; Exponent leadership interviews <span class="src-tag primary">Primary research</span></cite>
+    </div>
+
+    <!-- ICP Profiles (moved before comparison table) -->
+    <div class="lbl" style="display:block; margin-bottom:0.75rem;">Ideal Partner Profiles</div>
+    <div class="g2" style="margin-bottom:1.75rem;">
+      <div class="card yl">
+        <div class="lbl" style="margin-bottom:0.6rem;">Standard Partner (Tier 2)</div>
+        <h3 style="margin-bottom:0.45rem;">The Automotive Networker</h3>
+        <p style="font-size:0.85rem;">Multi-brand auto service center owner, 5+ years, 100+ operator customers, net worth Rs 30-50L. Active outreach capability &mdash; not just walk-in.</p>
+        <p style="font-size:0.8rem; margin-top:0.6rem; font-style:italic; color:var(--text-3);">Example: 7-year-old Hyderabad service center, 12 staff, Rs 25L monthly revenue</p>
+      </div>
+      <div class="card yl">
+        <div class="lbl" style="margin-bottom:0.6rem;">Premium Partner (Tier 1)</div>
+        <h3 style="margin-bottom:0.45rem;">The Fleet Distributor</h3>
+        <p style="font-size:0.85rem;">Auto dealership principal or fleet management company, 10+ years, Rs 1Cr+ net worth. Regional distribution network with fleet owners and transport unions.</p>
+        <p style="font-size:0.8rem; margin-top:0.6rem; font-style:italic; color:var(--text-3);">Example: 20-year Bajaj dealer in Lucknow, 6,000 sq ft, database of 2,000+ auto buyers</p>
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <div style="overflow-x:auto; border:1px solid var(--border); border-radius:var(--r); margin-bottom:1.75rem;">
+      <table class="mtbl" style="min-width:580px;">
+        <thead><tr>
+          <th style="min-width:140px;">Dimension</th>
+          <th>Lite</th>
+          <th class="rec">Standard <span class="rec-tag">RECOMMENDED T2</span></th>
+          <th class="rec" style="background:rgba(255,204,0,0.05);">Premium <span class="rec-tag" style="background:var(--dark); color:#fff;">RECOMMENDED T1</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Partner CAPEX</td><td>Rs 0-2L</td><td class="rec">Rs 15-20L</td><td class="rec">Rs 35-45L</td></tr>
+          <tr><td>Commission Rate</td><td>10% (Rs 17K)</td><td class="rec">15% (Rs 25.5K)</td><td class="rec">20% (Rs 34K)</td></tr>
+          <tr><td>Monthly OPEX</td><td>Marginal</td><td class="rec">Rs 3.5-4.5L</td><td class="rec">Rs 10-13L</td></tr>
+          <tr><td>Retrofits / Month</td><td>15</td><td class="rec">30</td><td class="rec">80</td></tr>
+          <tr><td>Monthly Net Profit</td><td>Rs 2.4L</td><td class="rec" style="font-weight:800; font-size:1rem;">Rs 3.65L</td><td class="rec" style="font-weight:800; font-size:1rem;">Rs 15.7L</td></tr>
+          <tr><td>Payback Period</td><td>Immediate</td><td class="rec">~6 months</td><td class="rec">~3 months</td></tr>
+          <tr><td>IRR (5-year)</td><td>&mdash;</td><td class="rec">45%+</td><td class="rec">80%+</td></tr>
+          <tr><td>Territory</td><td>Non-exclusive 3-5km</td><td class="rec">Semi-exclusive 10-30km</td><td class="rec">Exclusive city/district</td></tr>
+          <tr><td>Contract Term</td><td>12 months</td><td class="rec">3 years</td><td class="rec">5 years</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Payback Calculation Methodology -->
+    <div class="card" style="margin-bottom:1.75rem; border-left:3px solid var(--accent); border-radius:0 var(--r) var(--r) 0;">
+      <div class="lbl" style="margin-bottom:0.6rem;">Payback Calculation Methodology</div>
+      <div style="font-size:0.85rem; color:var(--text-2); margin-bottom:0.75rem;">
+        <strong>Formula:</strong> Payback = Total Investment &divide; Monthly Net Profit
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; font-size:0.82rem;">
+        <div style="padding:0.75rem; background:var(--elevated); border-radius:var(--r-sm);">
+          <strong>Standard (T2) Example:</strong><br>
+          Commission/mo = 30 retrofits &times; &#8377;1.7L &times; 15% = &#8377;7.65L<br>
+          OPEX = &#8377;4.0L/mo<br>
+          Net Profit = &#8377;7.65L &minus; &#8377;4.0L = &#8377;3.65L<br>
+          Payback = &#8377;17.5L &divide; &#8377;3.65L = <strong>~4.8 months</strong>
+        </div>
+        <div style="padding:0.75rem; background:var(--elevated); border-radius:var(--r-sm);">
+          <strong>Premium (T1) Example:</strong><br>
+          Commission/mo = 80 retrofits &times; &#8377;1.7L &times; 20% = &#8377;27.2L<br>
+          OPEX = &#8377;11.5L/mo<br>
+          Net Profit = &#8377;27.2L &minus; &#8377;11.5L = &#8377;15.7L<br>
+          Payback = &#8377;40L &divide; &#8377;15.7L = <strong>~2.5 months</strong>
+        </div>
+      </div>
+      <p style="font-size:0.78rem; color:var(--text-3); margin-top:0.75rem; font-style:italic;">Assumptions: 30 retrofits/month (Standard), 80/month (Premium); &#8377;1.7L retrofit price; OPEX includes rent, salaries, overheads. <span class="src-tag assumption">Assumption</span> This is franchise partner payback. See Tab 9 for Exponent's economics.</p>
+    </div>
+
+    <!-- Numbers Basis -->
+    <div class="card" style="border-top:2px solid var(--accent);">
+      <div class="lbl" style="margin-bottom:0.6rem;">Numbers Basis</div>
+      <div style="font-size:0.82rem; display:grid; gap:0.6rem;">
+        <div><strong>CAPEX (&#8377;15-45L):</strong> <span class="src-tag primary">Primary research</span> Exponent leadership stated &#8377;30-35L average for a 250-unit/month center. Range &#8377;10-50L depending on territory. Breakdown: Equipment &#8377;10-12L + Construction &#8377;10-12L + Permits &#8377;5-6L + Misc &#8377;5L (Mar 2026 interview).</div>
+        <div><strong>Commission (10-20%):</strong> <span class="src-tag primary">Primary research</span> "Dealer gets &#8377;10-15K per deal" on &#8377;1.7L price = ~6-9%. Model uses 10-20% range for volume tiers. <span class="src-tag secondary">Secondary research</span> Bajaj service center commissions range 8-15% (comparable: automotive franchise servicing commercial vehicles).</div>
+        <div><strong>OPEX (&#8377;3.5-13L/mo):</strong> <span class="src-tag primary">Primary research</span> &#8377;30-60/sqft rent &times; 4,000-8,000 sqft + 23-24 staff at ~&#8377;8L/month salary for 250/month capacity. Scaled proportionally for Standard (30/month).</div>
+        <div><strong>Throughput (15/30/80):</strong> Exponent's Bengaluru baseline scaled by workshop tier. Standard (30/month) validated against stated expectations. <span class="src-tag assumption">Assumption</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 7: DISPLAY STORES ═══ -->
+<div class="stage-panel" id="s7">
+  <div class="wrap">
+    <div class="stage-head">
+      <div class="stage-num">07</div>
+      <span class="stage-label">Display Store Model</span>
+      <h2>Lead Generation Stores</h2>
+      <p>Most auto-rickshaw operators have never heard of EV retrofit. Display Stores are feeder channels that solve the awareness gap.</p>
+    </div>
+
+    <!-- ICP (moved before comparison table) -->
+    <div class="card yl" style="margin-bottom:1.75rem;">
+      <div class="lbl" style="margin-bottom:0.5rem;">Ideal Micro Store Partner</div>
+      <h3 style="margin-bottom:0.35rem;">The Neighbourhood Connector</h3>
+      <p>A small shop owner near an auto-rickshaw stand who talks to 30-40 drivers daily. Mobile accessories seller, auto parts dealer, or tea stall owner near a transport hub. Investment accessible at Rs 2.25L.</p>
+      <p style="font-size:0.82rem; font-style:italic; margin-top:0.6rem; color:var(--text-3);">"People who are comfortable doing on-ground sales, who have any kind of push-sale background are the ideal person." &mdash; Exponent leadership (primary research)</p>
+    </div>
+
+    <!-- Comparison Table -->
+    <div style="overflow-x:auto; border:1px solid var(--border); border-radius:var(--r); margin-bottom:1.75rem;">
+      <table class="mtbl" style="min-width:480px;">
+        <thead><tr>
+          <th style="min-width:140px;">Dimension</th>
+          <th class="rec">Micro Store <span class="rec-tag">RECOMMENDED T2</span></th>
+          <th>Experience Store (T1)</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Partner CAPEX</td><td class="rec">Rs 1.75-2.75L</td><td>Rs 4-5.5L</td></tr>
+          <tr><td>Space Required</td><td class="rec">100-200 sq ft</td><td>300-500 sq ft</td></tr>
+          <tr><td>Staff</td><td class="rec">1 person (can be partner)</td><td>1-2 dedicated staff</td></tr>
+          <tr><td>Demo Vehicle</td><td class="rec">No (video content)</td><td>Yes (1 loaned by Exponent)</td></tr>
+          <tr><td>Monthly Retainer</td><td class="rec">Rs 8K</td><td>Rs 12K</td></tr>
+          <tr><td>Commission</td><td class="rec">Rs 3,500/conversion</td><td>Rs 4,000/conversion</td></tr>
+          <tr><td>Base Case Income</td><td class="rec">Rs 21K/month</td><td>Rs 24.6K/month</td></tr>
+          <tr><td>Payback</td><td class="rec">~11 months</td><td>~19 months</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Payback Calculation -->
+    <div class="card" style="margin-bottom:1.75rem; border-left:3px solid var(--accent); border-radius:0 var(--r) var(--r) 0;">
+      <div class="lbl" style="margin-bottom:0.6rem;">Payback Calculation</div>
+      <div style="font-size:0.85rem; color:var(--text-2); margin-bottom:0.75rem;">
+        <strong>Formula:</strong> Monthly Income = Retainer + (Leads &times; Conversion Rate &times; Commission per Lead)
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; font-size:0.82rem;">
+        <div style="padding:0.75rem; background:var(--elevated); border-radius:var(--r-sm);">
+          <strong>Micro Store Example:</strong><br>
+          Income = &#8377;8K + (15 leads &times; 30% &times; &#8377;3,500) = &#8377;8K + &#8377;15.75K = &#8377;23.75K<br>
+          OPEX = &#8377;12K/mo<br>
+          Net = &#8377;11.75K<br>
+          Payback = &#8377;2.25L &divide; &#8377;11.75K = <strong>~19 months</strong>
+        </div>
+        <div style="padding:0.75rem; background:var(--elevated); border-radius:var(--r-sm);">
+          <strong>Experience Store Example:</strong><br>
+          Income = &#8377;12K + (20 leads &times; 30% &times; &#8377;4,000) = &#8377;12K + &#8377;24K = &#8377;36K<br>
+          OPEX = &#8377;20K/mo<br>
+          Net = &#8377;16K<br>
+          Payback = &#8377;4.75L &divide; &#8377;16K = <strong>~30 months</strong>
+        </div>
+      </div>
+      <p style="font-size:0.78rem; color:var(--text-3); margin-top:0.75rem; font-style:italic;"><span class="src-tag assumption">Assumption</span> 15-20 leads/month, 30% conversion rate. At current Bengaluru volumes, payback is closer to 3-4 years per Exponent leadership. <span class="src-tag primary">Primary research</span></p>
+    </div>
+
+    <!-- Feeder Architecture -->
+    <div style="padding:1.25rem; background:var(--elevated); border-radius:var(--r); font-size:0.85rem; margin-bottom:1.75rem;">
+      <strong>Feeder Architecture:</strong> Every Workshop must have &ge;1 Display Store within 5km. Recommended: 3-5 Micro Stores per Workshop. Cross-territory crediting via CRM.
+      <div style="margin-top:0.75rem; display:flex; align-items:center; gap:0.5rem; font-weight:600; font-size:0.82rem; flex-wrap:wrap;">
+        <span>Display (Lead Capture)</span>
+        <span style="color:var(--accent-dark);">&rarr; CRM tag &rarr;</span>
+        <span>Workshop (Retrofit)</span>
+        <span style="color:var(--accent-dark);">&rarr;</span>
+        <span>e^pump (Daily charging)</span>
+      </div>
+    </div>
+
+    <!-- Numbers Basis -->
+    <div class="card" style="border-top:2px solid var(--accent);">
+      <div class="lbl" style="margin-bottom:0.6rem;">Numbers Basis</div>
+      <div style="font-size:0.82rem; display:grid; gap:0.6rem;">
+        <div><strong>CAPEX (&#8377;1.75-5.5L):</strong> <span class="src-tag primary">Primary research</span> "CAPEX in these stores is around 4-5 lakhs for a decent sized store" (Feb 2026 interview). Micro Store scaled to &#8377;1.75-2.75L for 100-200 sqft. <span class="src-tag secondary">Secondary research</span> Ather Space micro-showrooms cost &#8377;3-5L (comparable: both are EV awareness + test ride centers for first-time EV adopters).</div>
+        <div><strong>Monthly retainer (&#8377;8-12K):</strong> <span class="src-tag primary">Primary research</span> OPEX &#8377;30-40K rent + salary. Retainer covers partial OPEX so partner stays operational in low-volume months.</div>
+        <div><strong>Commission (&#8377;3.5-4K/conversion):</strong> <span class="src-tag primary">Primary research</span> "10-15K return per deal." &#8377;3.5K represents the lead generation share (Display gets lead credit, Workshop gets retrofit credit). <span class="src-tag secondary">Secondary research</span> Financial services DSA models pay &#8377;2-5K per conversion (comparable: push-sale, relationship-driven micro-franchise).</div>
+        <div><strong>Payback (~11-19 months at scale):</strong> At current Bengaluru volumes, payback is closer to 3-4 years per Exponent leadership. Our model shows faster payback at optimistic scale volumes. <span class="src-tag assumption">Assumption</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 8: E-PUMP ═══ -->
+<div class="stage-panel" id="s8">
+  <div class="wrap">
+    <div class="stage-head">
+      <div class="stage-num">08</div>
+      <span class="stage-label">e^pump Model</span>
+      <h2>Charging Network</h2>
+      <p>Unlike open EV charging networks, Exponent's e^pump has captive demand &mdash; it only serves Exponent-retrofitted vehicles. Demand is predictable.</p>
+    </div>
+
+    <div class="qblock" style="margin-bottom:1.75rem;">
+      <blockquote>"Charging infrastructure is as much a real estate play as it is a tech play. If you choose a proper location, electrical infra can cost Rs 10,000 or it can go to Rs 10 lakh."</blockquote>
+      <cite>&mdash; Based on primary research &mdash; Exponent leadership interviews <span class="src-tag primary">Primary research</span></cite>
+    </div>
+
+    <!-- ICP Profiles (moved before comparison table) -->
+    <div class="lbl" style="display:block; margin-bottom:0.75rem;">Ideal Partner by Model</div>
+    <div class="g3" style="margin-bottom:1.75rem;">
+      <div class="card yl">
+        <div class="lbl" style="margin-bottom:0.4rem;">FICO Partner</div>
+        <h3 style="margin-bottom:0.3rem;">The Passive Investor</h3>
+        <p style="font-size:0.82rem;">HNI, NRI, doctor, or retired executive. Net worth Rs 25L+. Seeks returns better than FDs (18% base, 27% with tax benefits). Zero involvement required.</p>
+      </div>
+      <div class="card">
+        <div class="lbl" style="margin-bottom:0.4rem;">Land-Only Partner</div>
+        <h3 style="margin-bottom:0.3rem;">The Property Owner</h3>
+        <p style="font-size:0.82rem;">Commercial property with 200+ sq ft outdoor/parking near auto routes. Willing to commit 5+ year lease. Earns Rs 2-2.5/unit with zero investment.</p>
+      </div>
+      <div class="card">
+        <div class="lbl" style="margin-bottom:0.4rem;">Full-Stack Partner</div>
+        <h3 style="margin-bottom:0.3rem;">The Micro Entrepreneur</h3>
+        <p style="font-size:0.82rem;">Ex-petrol pump dealer, logistics operator, parking lot owner. Net worth Rs 50L+. Invests Rs 15-22L for Rs 5/unit + minimum guarantee.</p>
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <div style="overflow-x:auto; border:1px solid var(--border); border-radius:var(--r); margin-bottom:1.75rem;">
+      <table class="mtbl" style="min-width:520px;">
+        <thead><tr>
+          <th style="min-width:140px;">Dimension</th>
+          <th class="rec">FICO Model <span class="rec-tag">RECOMMENDED</span></th>
+          <th>Land-Only</th>
+          <th>Full-Stack</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Partner Investment</td><td class="rec">Rs 8-10L</td><td>Rs 0</td><td>Rs 12-22L</td></tr>
+          <tr><td>Partner Involvement</td><td class="rec">Zero</td><td>Zero</td><td>Low (automated)</td></tr>
+          <tr><td>Revenue</td><td class="rec">18% IRR guaranteed</td><td>Rs 2-2.5/unit</td><td>Rs 5/unit + MG</td></tr>
+          <tr><td>Notional IRR (w/tax)</td><td class="rec" style="font-weight:800;">26-27%</td><td>&mdash;</td><td>18-32%</td></tr>
+          <tr><td>Payback</td><td class="rec">~28 months</td><td>Immediate</td><td>~60 months</td></tr>
+          <tr><td>Risk Bearer</td><td class="rec">Exponent</td><td>Exponent</td><td>Shared</td></tr>
+          <tr><td>Best For</td><td class="rec">Passive HNI / NRI / Doctors</td><td>Real estate owners</td><td>Property entrepreneurs</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Payback Calculation -->
+    <div class="card" style="margin-bottom:1.75rem; border-left:3px solid var(--accent); border-radius:0 var(--r) var(--r) 0;">
+      <div class="lbl" style="margin-bottom:0.6rem;">Payback Calculation</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; font-size:0.82rem;">
+        <div style="padding:0.75rem; background:var(--elevated); border-radius:var(--r-sm);">
+          <strong>FICO Model:</strong><br>
+          Fixed 18% IRR on &#8377;10L = &#8377;1.8L/year <span class="src-tag primary">Primary research</span><br>
+          Year 1 tax saving (40% depreciation): ~&#8377;1.2L<br>
+          Effective Year 1 return: &#8377;3.0L<br>
+          Cumulative 5-year: <strong>2.02x (&#8377;20.2L)</strong><br>
+          Notional IRR w/tax: 26-27%
+        </div>
+        <div style="padding:0.75rem; background:var(--elevated); border-radius:var(--r-sm);">
+          <strong>Full-Stack Model:</strong><br>
+          Daily Revenue = Vehicles &times; 14.55 kWh &times; &#8377;5/kWh<br>
+          Monthly Revenue = Daily Revenue &times; 26 days<br>
+          Electricity Cost = Vehicles &times; 14.55 &times; Tariff &times; 26<br>
+          Monthly Profit = Revenue &minus; Electricity &minus; OPEX<br>
+          Payback = Investment &divide; Monthly Profit
+        </div>
+      </div>
+      <p style="font-size:0.78rem; color:var(--text-3); margin-top:0.75rem; font-style:italic;"><span class="src-tag assumption">Assumption</span> 25 vehicles/day, 14.55 kWh/charge, &#8377;6.5/kWh tariff. FICO 18% IRR and &#8377;2-2.5/unit Land-Only rate stated directly by Exponent leadership (Mar 2026). <span class="src-tag primary">Primary research</span></p>
+    </div>
+
+    <div class="g2">
+      <div class="card" style="background:var(--accent-dim);">
+        <div class="lbl" style="margin-bottom:0.6rem;">FICO Model &mdash; 5-Year Return on Rs 10L</div>
+        <table class="tbl" style="font-size:0.82rem;">
+          <thead><tr><th>Year</th><th>IRR Payment</th><th>Tax Saving (Yr1)</th><th>Cumulative</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Rs 1,80,000</td><td>Rs 1,20,000</td><td>Rs 3,00,000</td></tr>
+            <tr><td>2-5</td><td>Rs 1,80,000/yr</td><td>&mdash;</td><td>Rs 10,20,000</td></tr>
+            <tr><td style="font-weight:700;">Total</td><td colspan="2" style="font-weight:700; color:var(--dark);">2.02x on Rs 10L invested</td><td style="font-weight:800; color:var(--dark);">Rs 20.2L</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="lbl" style="margin-bottom:0.6rem;">Network Coverage Targets</div>
+        <table class="tbl" style="font-size:0.82rem;">
+          <thead><tr><th>City Size</th><th>Stations</th><th>Coverage</th></tr></thead>
+          <tbody>
+            <tr><td>Metro (Hyderabad, Delhi)</td><td class="num">150-160</td><td>~5km radius</td></tr>
+            <tr><td>Large (Lucknow)</td><td class="num">80-100</td><td>~5km radius</td></tr>
+            <tr><td>Medium (Kanpur)</td><td class="num">30-50</td><td>~7km radius</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.78rem; margin-top:1rem; padding:0.6rem 0.75rem; background:var(--elevated); border-radius:var(--r-sm);">Recommended mix per 100 stations: 50% FICO &middot; 30% Land-Only &middot; 20% Full-Stack</p>
+      </div>
+    </div>
+
+    <!-- Numbers Basis -->
+    <div class="card" style="margin-top:1.75rem; border-top:2px solid var(--accent);">
+      <div class="lbl" style="margin-bottom:0.6rem;">Numbers Basis</div>
+      <div style="font-size:0.82rem; display:grid; gap:0.6rem;">
+        <div><strong>CAPEX (&#8377;8-22L):</strong> <span class="src-tag primary">Primary research</span> "Charger cost &#8377;8L, total landed ~&#8377;12L" (Mar 2026 interview). FICO uses &#8377;8-10L (charger only, Exponent handles infra). Full-Stack uses &#8377;12-22L (charger + electrical infra, range depends on location).</div>
+        <div><strong>Electrical infra variable:</strong> <span class="src-tag primary">Primary research</span> "If you choose proper location, electrical infra can cost &#8377;10,000 or it can go to &#8377;10 lakh" (Mar 2026 interview). This is the biggest cost uncertainty.</div>
+        <div><strong>FICO 18% IRR:</strong> <span class="src-tag primary">Primary research</span> Explicitly stated by Exponent leadership. "Notional IRR is as high as 26-27%" with 40% depreciation + GST credit offset. <span class="src-tag secondary">Secondary research</span> Tata Power Solar rooftop FICO offers 15-18% IRR (comparable: infrastructure FICO where investor buys physical asset, operator guarantees return from predictable demand).</div>
+        <div><strong>Land-Only &#8377;2-2.5/unit:</strong> <span class="src-tag primary">Primary research</span> Stated directly in Mar 2026 interview.</div>
+        <div><strong>Full-Stack &#8377;5/unit + MG:</strong> <span class="src-tag primary">Primary research</span> Stated directly. "Someone does 10,000 units, they get &#8377;50,000 revenue." <span class="src-tag secondary">Secondary research</span> Petrol pump dealer margin is &#8377;3-4/litre (comparable: daily-use energy infrastructure with captive commercial vehicle demand, though petrol pumps have much higher CAPEX at &#8377;50L-2Cr).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 9: FINANCIAL MODEL (INTERACTIVE) ═══ -->
+<div class="stage-panel" id="s9">
+  <div class="wrap">
+    <div class="stage-head">
+      <div class="stage-num">09</div>
+      <span class="stage-label">Financial Model</span>
+      <h2>Interactive Franchise Economics</h2>
+      <p>Adjust assumptions to stress-test returns across all franchise models. Every model delivers returns above the 18% IRR threshold.</p>
+    </div>
+
+    <!-- Key Assumptions -->
+    <div class="card" style="margin-bottom:2rem; border-left:3px solid var(--accent); border-radius:0 var(--r) var(--r) 0;">
+      <div class="lbl" style="margin-bottom:0.6rem;">Key Assumptions <span class="src-tag assumption">Assumption</span></div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; font-size:0.82rem;">
+        <div style="padding:0.5rem 0.75rem; background:var(--elevated); border-radius:var(--r-sm);"><strong>Retrofit price:</strong> &#8377;1.7L</div>
+        <div style="padding:0.5rem 0.75rem; background:var(--elevated); border-radius:var(--r-sm);"><strong>Daily km:</strong> 80 km <span style="color:var(--text-3);">(range 60-100)</span></div>
+        <div style="padding:0.5rem 0.75rem; background:var(--elevated); border-radius:var(--r-sm);"><strong>EV efficiency:</strong> 5.5 km/kWh</div>
+        <div style="padding:0.5rem 0.75rem; background:var(--elevated); border-radius:var(--r-sm);"><strong>Petrol price:</strong> &#8377;105/L <span class="src-tag">IOCL Feb 2026</span></div>
+        <div style="padding:0.5rem 0.75rem; background:var(--elevated); border-radius:var(--r-sm);"><strong>CNG price:</strong> &#8377;78-96/kg <span style="color:var(--text-3);">(city-dependent)</span></div>
+        <div style="padding:0.5rem 0.75rem; background:var(--elevated); border-radius:var(--r-sm);"><strong>ICE mileage:</strong> 27.5 km/L</div>
+        <div style="padding:0.5rem 0.75rem; background:var(--elevated); border-radius:var(--r-sm);"><strong>Maintenance savings:</strong> &#8377;500/mo</div>
+        <div style="padding:0.5rem 0.75rem; background:var(--elevated); border-radius:var(--r-sm);"><strong>Working days:</strong> 26/month</div>
+        <div style="padding:0.5rem 0.75rem; background:var(--elevated); border-radius:var(--r-sm);"><strong>Workshop base:</strong> 30 retrofits/mo (Std)</div>
+      </div>
+    </div>
+
+    <!-- Summary Table -->
+    <div class="lbl" style="display:block; margin-bottom:0.75rem;">Franchise Partner Economics</div>
+    <div style="overflow-x:auto; margin-bottom:2rem;">
+      <table class="tbl" style="min-width:600px;">
+        <thead><tr><th>Model</th><th>Investment</th><th>Monthly Income</th><th>Payback</th><th>IRR</th></tr></thead>
+        <tbody>
+          <tr style="background:rgba(255,204,0,0.04);"><td><strong>Workshop Lite</strong></td><td class="num">Rs 0-2L</td><td class="num">Rs 2.4L</td><td>Immediate</td><td>&mdash;</td></tr>
+          <tr style="background:rgba(255,204,0,0.07);"><td><strong>Workshop Standard</strong> <span class="badge bw1" style="margin-left:0.4rem;">T2</span></td><td class="num">Rs 15-20L</td><td class="num">Rs 3.7L</td><td class="num hl">~6 months</td><td class="num hl">45%+</td></tr>
+          <tr style="background:rgba(255,204,0,0.07);"><td><strong>Workshop Premium</strong> <span class="badge bw2" style="margin-left:0.4rem;">T1</span></td><td class="num">Rs 35-45L</td><td class="num">Rs 15.7L</td><td class="num hl">~3 months</td><td class="num hl">80%+</td></tr>
+          <tr><td>Display Micro Store</td><td class="num">Rs 1.75-2.75L</td><td class="num">Rs 21K</td><td>~11 months</td><td>112%</td></tr>
+          <tr><td>Display Experience Store</td><td class="num">Rs 4-5.5L</td><td class="num">Rs 24.6K</td><td>~19 months</td><td>62%</td></tr>
+          <tr><td>e^pump FICO</td><td class="num">Rs 8-10L</td><td class="num">Rs 15K (fixed)</td><td>~28 months</td><td>18% (27% w/tax)</td></tr>
+          <tr><td>e^pump Full-Stack</td><td class="num">Rs 12-22L</td><td class="num">Rs 30K</td><td>~60 months</td><td>20% (27% w/tax)</td></tr>
+          <tr style="background:rgba(255,204,0,0.06); font-weight:600;"><td><strong>Bundled Tier 2</strong></td><td class="num hl">Rs 65-96L</td><td class="num hl">Rs 4.5L</td><td class="hl">~18 months</td><td class="hl">32-37%</td></tr>
+          <tr style="background:rgba(0,0,0,0.03); font-weight:600;"><td><strong>Bundled Tier 1</strong></td><td class="num hl">Rs 1.4-1.7 Cr</td><td class="num hl">Rs 16.7L</td><td class="hl">~9 months</td><td class="hl">55-65%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Exponent Margin Pipeline -->
+    <div class="lbl" style="margin-bottom:0.75rem; display:block;">Exponent's Margin Pipeline <span class="src-tag assumption">COGS Unverified</span> <span class="src-tag primary">Primary research</span></div>
+    <div class="mpipe" style="margin-bottom:1.25rem;">
+      <div class="mstep ms0"><div class="ml">Retrofit Price</div><div class="mv">Rs 1.70L</div></div>
+      <div class="mstep ms1"><div class="ml">Est. COGS</div><div class="mv">Rs 1.10-1.20L</div></div>
+      <div class="mstep ms2"><div class="ml">Gross Margin</div><div class="mv">Rs 50-60K</div><div class="mp">29-35%</div></div>
+      <div class="mstep ms3"><div class="ml">Commission</div><div class="mv">10-20%</div><div class="mp">Rs 17-34K</div></div>
+      <div class="mstep ms4"><div class="ml">Net to Exponent</div><div class="mv">Rs 16-43K</div><div class="mp">per retrofit</div></div>
+    </div>
+
+    <!-- Exponent Detailed Economics -->
+    <div class="card" style="margin-bottom:2.5rem; border:1px solid var(--border);">
+      <div class="lbl" style="margin-bottom:0.75rem;">Exponent Economics by Stream</div>
+      <div class="g3" style="font-size:0.82rem;">
+        <div style="padding:0.75rem; background:var(--elevated); border-radius:var(--r-sm);">
+          <strong>Per Workshop Retrofit:</strong><br>
+          Revenue: &#8377;1.7L<br>
+          COGS: &#8377;1.10-1.20L <span class="src-tag assumption">Assumption</span><br>
+          Gross Margin: &#8377;50-60K<br>
+          Commission paid: &#8377;17-34K (10-20%)<br>
+          <strong>Net to Exponent: &#8377;16-43K</strong><br>
+          At 30/mo (Std): &#8377;4.8-12.9L/mo
+        </div>
+        <div style="padding:0.75rem; background:var(--elevated); border-radius:var(--r-sm);">
+          <strong>Per e^pump Station:</strong><br>
+          Charging rev: 25 veh &times; 14.55 kWh &times; &#8377;spread &times; 26 days<br>
+          Less: FICO payment ~&#8377;15K/mo<br>
+          Net varies by tariff spread<br>
+          <strong>At &#8377;6.5 tariff, &#8377;12 charge:</strong> ~&#8377;35K/mo net<br>
+          + Battery lease margin (15%)
+        </div>
+        <div style="padding:0.75rem; background:var(--elevated); border-radius:var(--r-sm);">
+          <strong>Per Display Store:</strong><br>
+          Cost: &#8377;8-12K retainer + &#8377;3.5-4K/conversion<br>
+          At 5 conversions/mo: &#8377;25-32K cost<br>
+          Offset by retrofit margin: &#8377;80-215K<br>
+          <strong>Net positive from 2+ conversions/mo</strong><br>
+          Display is a cost center only if <2 conv/mo
+        </div>
+      </div>
+      <p style="font-size:0.78rem; color:var(--text-3); margin-top:0.75rem; font-style:italic;">Critical threshold: If COGS exceeds &#8377;1.30L, commission structure at 20% becomes unsustainable. Gross margin &gt;20% is a hard requirement.</p>
+    </div>
+
+    <!-- Interactive Calculators -->
+    <div class="lbl" style="display:block; margin-bottom:1rem;">Sensitivity Calculators</div>
+
+    <!-- Workshop Calculator -->
+    <div class="calc-section">
+      <h3>Workshop Standard &mdash; Sensitivity</h3>
+      <div class="g2" style="align-items:start;">
+        <div>
+          <div class="slider-group">
+            <div class="slider-label"><span class="sl-name">Throughput (% of base 30/mo)</span><span class="sl-val" id="ws_tp_val">100%</span></div>
+            <input type="range" id="ws_tp" min="40" max="150" value="100" step="5">
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><span class="sl-name">Commission Rate</span><span class="sl-val" id="ws_cr_val">15%</span></div>
+            <input type="range" id="ws_cr" min="10" max="20" value="15" step="1">
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><span class="sl-name">Monthly OPEX</span><span class="sl-val" id="ws_opex_val">Rs 4.0L</span></div>
+            <input type="range" id="ws_opex" min="250000" max="550000" value="400000" step="25000">
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><span class="sl-name">Total Investment</span><span class="sl-val" id="ws_inv_val">Rs 17.5L</span></div>
+            <input type="range" id="ws_inv" min="1500000" max="4500000" value="1750000" step="100000">
+          </div>
+        </div>
+        <div>
+          <div class="output-grid" style="margin-top:0;">
+            <div class="output-card"><div class="ov" id="ws_out_income">Rs 7.65L</div><div class="ol">Commission/mo</div></div>
+            <div class="output-card"><div class="ov" id="ws_out_profit">Rs 3.65L</div><div class="ol">Net Profit/mo</div></div>
+            <div class="output-card"><div class="ov" id="ws_out_payback">4.8 mo</div><div class="ol">Payback</div></div>
+            <div class="output-card"><div class="ov" id="ws_out_irr">250%</div><div class="ol">Annualised ROI</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0.6rem 0.8rem; background:var(--elevated); border-radius:var(--r-sm); font-size:0.75rem; color:var(--text-3); margin-top:1rem;">
+        <strong>How this is calculated:</strong> Commission/mo = (Base 30 &times; Throughput%) &times; &#8377;1.7L &times; Commission Rate. Net Profit = Commission &minus; OPEX. Payback = Investment &divide; Net Profit. ROI = (Net Profit &times; 12) &divide; Investment.
+      </div>
+    </div>
+
+    <!-- Display Store Calculator -->
+    <div class="calc-section">
+      <h3>Display Store &mdash; Sensitivity</h3>
+      <div class="model-toggle" id="ds_toggle">
+        <button class="on" data-model="micro">Micro Store</button>
+        <button data-model="experience">Experience Store</button>
+      </div>
+      <div class="g2" style="align-items:start;">
+        <div>
+          <div class="slider-group">
+            <div class="slider-label"><span class="sl-name">Monthly Leads</span><span class="sl-val" id="ds_leads_val">15</span></div>
+            <input type="range" id="ds_leads" min="5" max="30" value="15" step="1">
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><span class="sl-name">Conversion Rate</span><span class="sl-val" id="ds_conv_val">30%</span></div>
+            <input type="range" id="ds_conv" min="10" max="50" value="30" step="5">
+          </div>
+        </div>
+        <div>
+          <div class="output-grid" style="margin-top:0; grid-template-columns:repeat(3,1fr);">
+            <div class="output-card"><div class="ov" id="ds_out_income">Rs 21K</div><div class="ol">Monthly Income</div></div>
+            <div class="output-card"><div class="ov" id="ds_out_payback">11 mo</div><div class="ol">Payback</div></div>
+            <div class="output-card"><div class="ov" id="ds_out_irr">112%</div><div class="ol">Annualised ROI</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0.6rem 0.8rem; background:var(--elevated); border-radius:var(--r-sm); font-size:0.75rem; color:var(--text-3); margin-top:1rem;">
+        <strong>How this is calculated:</strong> Income = Retainer + (Leads &times; Conversion% &times; Commission/lead). OPEX = Micro &#8377;12K, Experience &#8377;20K. Payback = Investment &divide; (Income &minus; OPEX).
+      </div>
+    </div>
+
+    <!-- E-Pump Calculator -->
+    <div class="calc-section">
+      <h3>e^pump Station &mdash; Sensitivity</h3>
+      <div class="model-toggle" id="ep_toggle">
+        <button class="on" data-model="fico">FICO</button>
+        <button data-model="landonly">Land-Only</button>
+        <button data-model="fullstack">Full-Stack</button>
+      </div>
+      <div class="g2" style="align-items:start;">
+        <div>
+          <div class="slider-group" id="ep_vehicles_group">
+            <div class="slider-label"><span class="sl-name">Daily Vehicles Charged</span><span class="sl-val" id="ep_veh_val">25</span></div>
+            <input type="range" id="ep_veh" min="10" max="40" value="25" step="1">
+          </div>
+          <div class="slider-group" id="ep_tariff_group">
+            <div class="slider-label"><span class="sl-name">Electricity Tariff (Rs/kWh)</span><span class="sl-val" id="ep_tariff_val">Rs 6.5</span></div>
+            <input type="range" id="ep_tariff" min="4" max="10" value="6.5" step="0.5">
+          </div>
+        </div>
+        <div>
+          <div class="output-grid" style="margin-top:0;">
+            <div class="output-card"><div class="ov" id="ep_out_income">Rs 15K</div><div class="ol">Monthly Income</div></div>
+            <div class="output-card"><div class="ov" id="ep_out_profit">Rs 15K</div><div class="ol">Net Profit/mo</div></div>
+            <div class="output-card"><div class="ov" id="ep_out_payback">28 mo</div><div class="ol">Payback</div></div>
+            <div class="output-card"><div class="ov" id="ep_out_irr">18%</div><div class="ol">IRR</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0.6rem 0.8rem; background:var(--elevated); border-radius:var(--r-sm); font-size:0.75rem; color:var(--text-3); margin-top:1rem;">
+        <strong>How this is calculated:</strong> FICO: Fixed 18% IRR on investment. Full-Stack: Revenue = Vehicles &times; 14.55 kWh &times; &#8377;5/kWh &times; 26 days. Electricity = Vehicles &times; 14.55 &times; Tariff &times; 26. Profit = Revenue &minus; Electricity &minus; &#8377;8K OPEX. Payback = &#8377;17L &divide; Profit.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 10: RISK & MITIGATION ═══ -->
+<div class="stage-panel" id="s10">
+  <div class="wrap">
+    <div class="stage-head">
+      <div class="stage-num">10</div>
+      <span class="stage-label">Risk &amp; Mitigation</span>
+      <h2>Risk Assessment</h2>
+      <p>66 assumptions documented across 8 categories. 55% remain unverified &mdash; these are the key risks to monitor. <span class="src-tag">Unit economics model</span></p>
+    </div>
+
+    <!-- Assumptions Dashboard -->
+    <div class="stat-grid" style="margin-bottom:2rem;">
+      <div class="stat-block" style="background:var(--ok-bg);"><div class="sv" style="color:var(--ok);">6</div><div class="sl">Verified (9%)</div></div>
+      <div class="stat-block" style="background:var(--warn-bg);"><div class="sv" style="color:var(--warn);">24</div><div class="sl">Partially Verified (36%)</div></div>
+      <div class="stat-block" style="background:var(--danger-bg);"><div class="sv" style="color:var(--danger);">36</div><div class="sl">Unverified (55%)</div></div>
+      <div class="stat-block"><div class="sv">66</div><div class="sl">Total Assumptions</div></div>
+    </div>
+
+    <!-- Franchisor Risks -->
+    <div class="lbl" style="display:block; margin-bottom:0.75rem;">Franchisor Risks (Exponent Energy) <span class="src-tag assumption">Assumption</span></div>
+    <div style="overflow-x:auto; margin-bottom:2rem;">
+      <table class="tbl" style="min-width:600px;">
+        <thead><tr><th>Risk</th><th>Severity</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td class="hl">ARAI certification &mdash; without AIS-123 cert, legal retrofits cannot be performed</td><td><span class="badge b-crit">Critical</span></td><td>Confirm certificate number and applicable models before any city launch</td></tr>
+          <tr><td class="hl">Quality control at scale &mdash; inconsistent retrofit quality</td><td><span class="badge b-hi">High</span></td><td>Monthly quality audits; standardized training; right to suspend franchise</td></tr>
+          <tr><td class="hl">Delhi tariff uncertainty &mdash; EV vs. commercial rate</td><td><span class="badge b-hi">High</span></td><td>Use commercial rate (conservative) until DERC order confirmed</td></tr>
+          <tr><td class="hl">COGS uncertainty &mdash; if Rs 1.30L+, commission structure unsustainable</td><td><span class="badge b-hi">High</span></td><td>Validate with Exponent; gross margin &gt;20% required</td></tr>
+          <tr><td class="hl">Throughput below projections</td><td><span class="badge b-hi">High</span></td><td>Conservative base case used; break-even volume communicated at onboarding</td></tr>
+          <tr><td class="hl">Telangana 15% retrofit subsidy &mdash; status unverified</td><td><span class="badge b-med">Medium</span></td><td>Model without subsidy as downside; subsidy as upside only</td></tr>
+          <tr><td class="hl">Franchise partner attrition in early months</td><td><span class="badge b-med">Medium</span></td><td>6-month pilot phase with clear KPIs before full agreement</td></tr>
+          <tr><td class="hl">Competitor entry with similar retrofit offering</td><td><span class="badge b-med">Medium</span></td><td>First-mover advantage; proprietary 15-min charging is 2-3 year moat</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Franchisee Risks -->
+    <div class="lbl" style="display:block; margin-bottom:0.75rem;">Franchisee Risks (Partner) <span class="src-tag assumption">Assumption</span></div>
+    <div style="overflow-x:auto; margin-bottom:2rem;">
+      <table class="tbl" style="min-width:600px;">
+        <thead><tr><th>Risk</th><th>Severity</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td class="hl">Operator adoption slower than projected</td><td><span class="badge b-hi">High</span></td><td>10-15 anchor operators seeded before franchise launches; social proof strategy</td></tr>
+          <tr><td class="hl">Charging infra not ready at launch</td><td><span class="badge b-hi">High</span></td><td>Minimum viable charging network (20+ stations) deployed BEFORE first retrofit</td></tr>
+          <tr><td class="hl">Real estate costs higher than benchmarked</td><td><span class="badge b-med">Medium</span></td><td>Use automotive zone rates only; avoid prime commercial areas</td></tr>
+          <tr><td class="hl">Electricity tariff increases</td><td><span class="badge b-med">Medium</span></td><td>Model stress-tested at +20% tariff; economics still viable</td></tr>
+          <tr><td class="hl">Technology obsolescence risk</td><td><span class="badge b-med">Medium</span></td><td>5-year battery warranty; Exponent's continuous R&amp;D investment</td></tr>
+          <tr><td class="hl">Seasonal demand fluctuations</td><td><span class="badge b-med">Medium</span></td><td>Working capital buffer built into franchise investment</td></tr>
+          <tr><td class="hl">Local regulatory changes</td><td><span class="badge b-med">Medium</span></td><td>Exponent monitors policy; franchise agreement includes territory adjustment clauses</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Top 5 Critical Assumptions -->
+    <div class="lbl" style="display:block; margin-bottom:0.75rem;">Top 5 Critical Assumptions to Validate</div>
+    <div style="display:grid; gap:0.75rem;">
+      <div class="card" style="border-left:3px solid var(--danger); padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center;">
+        <div><strong style="font-size:0.88rem;">Exponent COGS per retrofit</strong><p style="font-size:0.8rem; margin-top:0.15rem;">Estimated Rs 1.10-1.20L but unverified. If Rs 1.30L+, all commission structures need revision.</p></div>
+        <span class="badge b-crit">Unverified</span>
+      </div>
+      <div class="card" style="border-left:3px solid var(--danger); padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center;">
+        <div><strong style="font-size:0.88rem;">Delhi EV electricity tariff</strong><p style="font-size:0.8rem; margin-top:0.15rem;">Assumed Rs 8.50-9.50/kWh commercial. If EV rate (Rs 4.50-5.50) confirmed, Delhi jumps to Wave 1.</p></div>
+        <span class="badge b-crit">Unverified</span>
+      </div>
+      <div class="card" style="border-left:3px solid var(--warn); padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center;">
+        <div><strong style="font-size:0.88rem;">Workshop throughput at scale</strong><p style="font-size:0.8rem; margin-top:0.15rem;">Assumed 30 retrofits/month (Standard). Needs Bengaluru pilot data for validation.</p></div>
+        <span class="badge b-hi">Partial</span>
+      </div>
+      <div class="card" style="border-left:3px solid var(--warn); padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center;">
+        <div><strong style="font-size:0.88rem;">Display Store conversion rates</strong><p style="font-size:0.8rem; margin-top:0.15rem;">Assumed 30-35% lead-to-conversion. May be optimistic without field validation.</p></div>
+        <span class="badge b-hi">Partial</span>
+      </div>
+      <div class="card" style="border-left:3px solid var(--warn); padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center;">
+        <div><strong style="font-size:0.88rem;">Telangana 15% retrofit subsidy</strong><p style="font-size:0.8rem; margin-top:0.15rem;">Claimed active but unverified as of March 2026. Hyderabad economics modelled without it as base case.</p></div>
+        <span class="badge b-med">Unverified</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 11: IMPLEMENTATION ROADMAP ═══ -->
+<div class="stage-panel" id="s11">
+  <div class="wrap">
+    <div class="stage-head">
+      <div class="stage-num">11</div>
+      <span class="stage-label">Roadmap</span>
+      <h2>Implementation Roadmap</h2>
+      <p>Build minimum viable charging network first &rarr; seed anchor operators for social proof &rarr; then push sales. <span class="src-tag primary">Primary research</span></p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="lbl" style="margin-bottom:1.5rem; display:block;">18-Month Rollout Roadmap</div>
+    <div class="tl-wrap" style="margin-bottom:2.5rem;">
+      <div class="tl-phase">
+        <div class="tl-dot w1">1</div>
+        <span class="period">Q1&ndash;Q2 2026</span>
+        <h3>Establish</h3>
+        <ul>
+          <li>Finalise franchise agreements &amp; commission structures</li>
+          <li>Deploy 30 e^pumps Lucknow, 20 Kanpur, 30 Hyderabad</li>
+          <li>Recruit 1 Standard (UP) + 1 Premium (Hyderabad) partner</li>
+          <li>Open 2 Micro Display Stores per city</li>
+          <li>Launch 10-15 anchor operators per city</li>
+          <li><strong>Target: 50+ retrofits/city by Month 6</strong></li>
+        </ul>
+      </div>
+      <div class="tl-phase">
+        <div class="tl-dot w2">2</div>
+        <span class="period">Q3 2026&ndash;Q1 2027</span>
+        <h3>Scale</h3>
+        <ul>
+          <li>Present Wave 1 data to Wave 2 prospects</li>
+          <li>Sign partners in Patna, Chennai, Ahmedabad, Vizag</li>
+          <li>Deploy 20-30 e^pumps per city</li>
+          <li>Open 3-4 Micro Stores per city</li>
+          <li>Refine commission structure from actual data</li>
+          <li><strong>Target: 30+ retrofits/city/month by Q1 2027</strong></li>
+        </ul>
+      </div>
+      <div class="tl-phase">
+        <div class="tl-dot w3">3</div>
+        <span class="period">Q2 2027+</span>
+        <h3>Compound</h3>
+        <ul>
+          <li>Design Delhi model from 12+ months data</li>
+          <li>Enter Delhi if EV tariff confirmed; else Faridabad</li>
+          <li>Enter Jaipur with policy-leveraged marketing</li>
+          <li>Enter Mumbai via Thane/Navi Mumbai suburbs</li>
+          <li>Scale to 100+ stations per metro via FICO</li>
+          <li><strong>Target: 18% blended return confirmed</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Gantt Swimlane Chart -->
+    <div class="lbl" style="margin-bottom:0.75rem; display:block;">Workstream Swimlane</div>
+    <div style="overflow-x:auto; margin-bottom:2.5rem;">
+      <div class="gantt" style="min-width:700px;">
+        <!-- Header row -->
+        <div class="gantt-header" style="border-right:1px solid var(--border);">Workstream</div>
+        <div class="gantt-header">Q1 '26</div>
+        <div class="gantt-header">Q2 '26</div>
+        <div class="gantt-header">Q3 '26</div>
+        <div class="gantt-header">Q4 '26</div>
+        <div class="gantt-header">Q1 '27</div>
+        <div class="gantt-header">Q2 '27+</div>
+        <!-- Row 1: Charging Infra -->
+        <div class="gantt-row-label">Charging Infra</div>
+        <div class="gantt-cell"><div class="gantt-bar w1">80 stations</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w1">expand</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w2">W2 deploy</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w2">scale</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w2">200+</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w3">W3 metros</div></div>
+        <!-- Row 2: Workshop Setup -->
+        <div class="gantt-row-label">Workshop Setup</div>
+        <div class="gantt-cell"></div>
+        <div class="gantt-cell"><div class="gantt-bar w1">3 workshops</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w1">ramp up</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w2">W2 launch</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w2">7 cities</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w3">W3 entry</div></div>
+        <!-- Row 3: Display Stores -->
+        <div class="gantt-row-label">Display Stores</div>
+        <div class="gantt-cell"><div class="gantt-bar w1">6 stores</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w1">optimise</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w2">W2 open</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w2">16+ stores</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w2">expand</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w3">W3 open</div></div>
+        <!-- Row 4: Partner Recruitment -->
+        <div class="gantt-row-label">Partner Recruit</div>
+        <div class="gantt-cell"><div class="gantt-bar w1">W1 sign</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w1">onboard</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w2">W2 recruit</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w2">sign</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w2">onboard</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w3">W3 recruit</div></div>
+        <!-- Row 5: Operator Seeding -->
+        <div class="gantt-row-label">Operator Seeding</div>
+        <div class="gantt-cell"></div>
+        <div class="gantt-cell"><div class="gantt-bar w1">10-15/city</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w1">50+/city</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w2">W2 seed</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w2">30+/city</div></div>
+        <div class="gantt-cell"><div class="gantt-bar w3">W3 seed</div></div>
+      </div>
+    </div>
+
+    <!-- Critical Sequencing -->
+    <div class="card" style="margin-bottom:2.5rem; border-left:3px solid var(--danger); border-radius:0 var(--r) var(--r) 0;">
+      <div class="lbl" style="margin-bottom:0.5rem; color:var(--danger);">Critical Sequencing Rules</div>
+      <div style="font-size:0.85rem; display:grid; gap:0.35rem;">
+        <div><strong>1.</strong> Charging network MUST be deployed before first retrofit (20+ stations per city)</div>
+        <div><strong>2.</strong> Display stores open 2-4 weeks before workshop launch</div>
+        <div><strong>3.</strong> Wave 2 partner recruitment begins only after Wave 1 Month 3 data</div>
+      </div>
+    </div>
+
+    <!-- KPI Dashboard -->
+    <div class="lbl" style="margin-bottom:0.75rem; display:block;">18-Month KPI Dashboard</div>
+    <div class="kpi-g" style="margin-bottom:2.5rem;">
+      <div class="kpi-head">
+        <div class="kpi-h k0">Metric</div>
+        <div class="kpi-h k1">Wave 1 &mdash; M6</div>
+        <div class="kpi-h k2">Wave 2 &mdash; M12</div>
+        <div class="kpi-h k3">Wave 3 &mdash; M18</div>
+      </div>
+      <div class="kpi-row"><div class="kpi-c lbl2">Cities Operational</div><div class="kpi-c val v1">3</div><div class="kpi-c val">7</div><div class="kpi-c val">10</div></div>
+      <div class="kpi-row"><div class="kpi-c lbl2">Total Retrofits / Month</div><div class="kpi-c val v1">150+</div><div class="kpi-c val">400+</div><div class="kpi-c val">700+</div></div>
+      <div class="kpi-row"><div class="kpi-c lbl2">e^pump Stations</div><div class="kpi-c val v1">80</div><div class="kpi-c val">200</div><div class="kpi-c val">400+</div></div>
+      <div class="kpi-row"><div class="kpi-c lbl2">Franchise Partners</div><div class="kpi-c val v1">3-5</div><div class="kpi-c val">12-15</div><div class="kpi-c val">20-25</div></div>
+      <div class="kpi-row"><div class="kpi-c lbl2">Blended Return</div><div class="kpi-c val v1">Tracking</div><div class="kpi-c val">18%+</div><div class="kpi-c val">18%+ &#10003;</div></div>
+      <div class="kpi-row"><div class="kpi-c lbl2">Operator NPS</div><div class="kpi-c val v1">Baseline</div><div class="kpi-c val">&gt;60</div><div class="kpi-c val">&gt;60</div></div>
+    </div>
+
+    <!-- Partner Funnel -->
+    <div class="lbl" style="margin-bottom:1.5rem; display:block;">Partner Onboarding Flow</div>
+    <div class="pfunnel" style="margin-bottom:2.5rem;">
+      <div class="pf-step"><div class="pf-dot">1</div><span class="pf-period">Month 0-3</span><h4>Exploratory MOU</h4><p>Bengaluru visit &middot; due diligence &middot; non-binding</p></div>
+      <div class="pf-step"><div class="pf-dot">2</div><span class="pf-period">Month 3-6</span><h4>Pilot Phase</h4><p>1 Display + 2 e^pumps &middot; test market response</p></div>
+      <div class="pf-step"><div class="pf-dot">3</div><span class="pf-period">Month 6-12</span><h4>Ramp-Up</h4><p>Workshop launch &middot; scale to 5 e^pumps</p></div>
+      <div class="pf-step"><div class="pf-dot">4</div><span class="pf-period">Month 12+</span><h4>Full Operations</h4><p>All streams live &middot; quarterly reviews</p></div>
+    </div>
+
+    <!-- Recommendation -->
+    <div class="rec-dark">
+      <h2 style="font-size:clamp(1.3rem, 2.5vw, 1.8rem); margin-bottom:2rem;">The Risk Is Not the Technology.<br>It's Execution Sequencing.</h2>
+      <div class="g3" style="margin-bottom:2.5rem;">
+        <div class="rec-card">
+          <div class="rec-num">01</div>
+          <div class="rec-badge"><span class="badge bw1">Wave 1 &middot; Now</span></div>
+          <h3>Prove Two Market Types</h3>
+          <p>Enter Lucknow + Kanpur (compliance-driven) and Hyderabad (subsidy-driven). Demonstrate the model works in distinct conditions.</p>
+        </div>
+        <div class="rec-card">
+          <div class="rec-num">02</div>
+          <div class="rec-badge"><span class="badge bw2">Wave 2 &middot; 2026-27</span></div>
+          <h3>Scale on Case Studies</h3>
+          <p>Use Wave 1 performance data &mdash; volumes, NPS, returns &mdash; to close partners in Chennai, Patna, Ahmedabad, Vizag.</p>
+        </div>
+        <div class="rec-card">
+          <div class="rec-num">03</div>
+          <div class="rec-badge"><span class="badge bw3">Wave 3 &middot; 2027+</span></div>
+          <h3>Enter Metros with Playbook</h3>
+          <p>Delhi after EV tariff confirmed. Mumbai via Thane/Navi Mumbai. Refined, stress-tested model required.</p>
+        </div>
+      </div>
+      <div class="qblock" style="max-width:560px; margin:0 auto 2rem; background:rgba(255,204,0,0.08);">
+        <blockquote style="color:#fff;">"Sales cannot be trained. Ops can always be trained."</blockquote>
+        <cite>&mdash; Insight from primary research <span class="src-tag primary">Primary research</span></cite>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:1.75rem; display:flex; justify-content:center; gap:3rem; flex-wrap:wrap; text-align:center;">
+        <div><div style="font-size:1.8rem; font-weight:800; color:var(--accent);">Rs 1,60,573 Cr</div><div class="lbl" style="color:rgba(255,255,255,0.3); margin-top:0.3rem;">Retrofit TAM</div></div>
+        <div><div style="font-size:1.8rem; font-weight:800; color:var(--accent);">10 Cities</div><div class="lbl" style="color:rgba(255,255,255,0.3); margin-top:0.3rem;">18-Month Target</div></div>
+        <div><div style="font-size:1.8rem; font-weight:800; color:var(--accent);">700+</div><div class="lbl" style="color:rgba(255,255,255,0.3); margin-top:0.3rem;">Retrofits/Month by M18</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <p><strong>Team Black</strong> &middot; Business Strategy Lab &middot; March 2026<br>
+    Sources: VAHAN Dashboard FY 2024-25, State EV Policies 2021-2026, SERC Tariff Orders, Primary research: Exponent Energy leadership interviews, Site visit (Feb 22, 2026)</p>
+  </div>
+</footer>
+
+<script>
+  // ── STAGE TABS ──
+  const stageTabs = document.querySelectorAll('.stage-tab');
+  const stagePanels = document.querySelectorAll('.stage-panel');
+  let chartInstances = {};
+
+  stageTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.stage;
+      stageTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      stagePanels.forEach(p => p.classList.toggle('active', p.id === target));
+      window.scrollTo({ top: document.querySelector('.tab-bar').offsetTop, behavior: 'smooth' });
+      if (target === 's1' && !chartInstances.tam) initTamChart();
+      if (target === 's4' && !chartInstances.payback) initPaybackChart();
+    });
+  });
+
+  // ── SUB-TABS ──
+  document.querySelectorAll('.sub-tabs').forEach(tabs => {
+    tabs.querySelectorAll('.sub-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.sub;
+        tabs.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        const container = tabs.closest('.wrap') || document;
+        container.querySelectorAll('.sub-panel').forEach(p => p.classList.toggle('on', p.id === target));
+      });
+    });
+  });
+
+  // ── INDIA MAP TOOLTIP ──
+  const mapTip = document.getElementById('mapTip');
+  const tipCity = document.getElementById('tipCity');
+  const tipPayback = document.getElementById('tipPayback');
+  const tipDriver = document.getElementById('tipDriver');
+  const mapWrap = document.querySelector('.map-wrap');
+
+  if (mapWrap) {
+    document.querySelectorAll('.city-dot').forEach(dot => {
+      dot.addEventListener('mouseenter', () => {
+        tipCity.textContent = dot.dataset.city;
+        tipPayback.textContent = 'Payback: ' + dot.dataset.payback;
+        tipDriver.textContent = dot.dataset.driver;
+        mapTip.classList.add('show');
+      });
+      dot.addEventListener('mousemove', e => {
+        const rect = mapWrap.getBoundingClientRect();
+        let x = e.clientX - rect.left + 14;
+        let y = e.clientY - rect.top - 10;
+        if (x + 180 > rect.width) x -= 200;
+        mapTip.style.left = x + 'px';
+        mapTip.style.top = y + 'px';
+      });
+      dot.addEventListener('mouseleave', () => mapTip.classList.remove('show'));
+    });
+  }
+
+  // ── CHART DEFAULTS ──
+  Chart.defaults.font.family = "'Inter', sans-serif";
+  Chart.defaults.color = '#888';
+
+  // ── CHART: TAM ──
+  function initTamChart() {
+    chartInstances.tam = new Chart(document.getElementById('tamChart'), {
+      type: 'bar',
+      data: {
+        labels: ['TAM (All India)', 'SAM (Top 10 Cities)', 'SOM Year 1 (Wave 1)', 'SOM Year 3 (All 10)'],
+        datasets: [{ data: [160573, 13000, 1000, 3000], backgroundColor: ['rgba(255,204,0,0.85)','rgba(255,204,0,0.55)','rgba(255,204,0,0.35)','rgba(255,204,0,0.2)'], borderColor: '#FFCC00', borderWidth: 1.5, borderRadius: 4 }]
+      },
+      options: {
+        indexAxis: 'y', responsive: true,
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' Rs ' + ctx.raw.toLocaleString('en-IN') + ' Cr' } } },
+        scales: { x: { grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { callback: v => 'Rs ' + (v/1000).toFixed(0) + 'K Cr', font: { size: 10 } } }, y: { grid: { display: false }, ticks: { font: { size: 11, weight: '500' } } } }
+      }
+    });
+  }
+  initTamChart();
+
+  // ── CHART: PAYBACK ──
+  function initPaybackChart() {
+    chartInstances.payback = new Chart(document.getElementById('paybackChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Hyderabad','Lucknow','Kanpur','Visakhapatnam','Bengaluru*','Chennai','Ahmedabad','Patna','Jaipur','Mumbai','Delhi'],
+        datasets: [{ data: [27.5,31,31,32,35.5,37.8,40.5,44.7,44.7,48.4,80], backgroundColor: ['rgba(255,204,0,0.85)','rgba(255,204,0,0.85)','rgba(255,204,0,0.85)','rgba(17,17,17,0.75)','rgba(150,150,150,0.4)','rgba(17,17,17,0.75)','rgba(17,17,17,0.75)','rgba(17,17,17,0.75)','rgba(187,187,187,0.7)','rgba(187,187,187,0.7)','rgba(229,62,62,0.8)'], borderRadius: 4 }]
+      },
+      options: {
+        indexAxis: 'y', responsive: true,
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ' + ctx.raw + ' months' } } },
+        scales: { x: { grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { callback: v => v + ' mo', font: { size: 10 } }, max: 90 }, y: { grid: { display: false }, ticks: { font: { size: 11, weight: '500' } } } }
+      }
+    });
+  }
+
+  // ══════════════════════════════════════════
+  // INTERACTIVE FINANCIAL MODEL — CALCULATORS
+  // ══════════════════════════════════════════
+
+  function fmtRs(v) {
+    if (v >= 100000) return 'Rs ' + (v / 100000).toFixed(2) + 'L';
+    if (v >= 1000) return 'Rs ' + (v / 1000).toFixed(1) + 'K';
+    return 'Rs ' + Math.round(v);
+  }
+
+  // ── WORKSHOP CALCULATOR ──
+  function calcWorkshop() {
+    const tp = +document.getElementById('ws_tp').value;
+    const cr = +document.getElementById('ws_cr').value;
+    const opex = +document.getElementById('ws_opex').value;
+    const inv = +document.getElementById('ws_inv').value;
+
+    document.getElementById('ws_tp_val').textContent = tp + '%';
+    document.getElementById('ws_cr_val').textContent = cr + '%';
+    document.getElementById('ws_opex_val').textContent = fmtRs(opex);
+    document.getElementById('ws_inv_val').textContent = fmtRs(inv);
+
+    const retrofits = 30 * (tp / 100);
+    const commissionPerRetrofit = 170000 * (cr / 100);
+    const monthlyIncome = retrofits * commissionPerRetrofit;
+    const monthlyProfit = monthlyIncome - opex;
+    const payback = monthlyProfit > 0 ? inv / monthlyProfit : Infinity;
+    const annualROI = monthlyProfit > 0 ? ((monthlyProfit * 12) / inv * 100) : 0;
+
+    document.getElementById('ws_out_income').textContent = fmtRs(monthlyIncome);
+    document.getElementById('ws_out_profit').textContent = monthlyProfit > 0 ? fmtRs(monthlyProfit) : 'Loss';
+    document.getElementById('ws_out_profit').style.color = monthlyProfit > 0 ? 'var(--dark)' : 'var(--danger)';
+    document.getElementById('ws_out_payback').textContent = payback === Infinity ? 'N/A' : payback.toFixed(1) + ' mo';
+    document.getElementById('ws_out_irr').textContent = annualROI > 0 ? Math.round(annualROI) + '%' : 'N/A';
+  }
+  ['ws_tp','ws_cr','ws_opex','ws_inv'].forEach(id => {
+    document.getElementById(id).addEventListener('input', calcWorkshop);
+  });
+  calcWorkshop();
+
+  // ── DISPLAY STORE CALCULATOR ──
+  let dsModel = 'micro';
+  const dsToggle = document.getElementById('ds_toggle');
+  dsToggle.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      dsToggle.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      dsModel = btn.dataset.model;
+      calcDisplay();
+    });
+  });
+
+  function calcDisplay() {
+    const leads = +document.getElementById('ds_leads').value;
+    const conv = +document.getElementById('ds_conv').value;
+
+    document.getElementById('ds_leads_val').textContent = leads;
+    document.getElementById('ds_conv_val').textContent = conv + '%';
+
+    const conversions = leads * (conv / 100);
+    const commRate = dsModel === 'micro' ? 3500 : 4000;
+    const retainer = dsModel === 'micro' ? 8000 : 12000;
+    const investment = dsModel === 'micro' ? 225000 : 475000;
+    const opex = dsModel === 'micro' ? 12000 : 20000;
+
+    const monthlyIncome = retainer + (conversions * commRate);
+    const monthlyProfit = monthlyIncome - opex;
+    const payback = monthlyProfit > 0 ? investment / monthlyProfit : Infinity;
+    const annualROI = monthlyProfit > 0 ? ((monthlyProfit * 12) / investment * 100) : 0;
+
+    document.getElementById('ds_out_income').textContent = fmtRs(monthlyIncome);
+    document.getElementById('ds_out_payback').textContent = payback === Infinity ? 'N/A' : payback.toFixed(0) + ' mo';
+    document.getElementById('ds_out_irr').textContent = annualROI > 0 ? Math.round(annualROI) + '%' : 'N/A';
+  }
+  ['ds_leads','ds_conv'].forEach(id => {
+    document.getElementById(id).addEventListener('input', calcDisplay);
+  });
+  calcDisplay();
+
+  // ── E-PUMP CALCULATOR ──
+  let epModel = 'fico';
+  const epToggle = document.getElementById('ep_toggle');
+  epToggle.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      epToggle.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      epModel = btn.dataset.model;
+      calcEpump();
+      // Show/hide sliders based on model
+      const vGroup = document.getElementById('ep_vehicles_group');
+      const tGroup = document.getElementById('ep_tariff_group');
+      if (epModel === 'fico' || epModel === 'landonly') {
+        vGroup.style.opacity = '0.3';
+        vGroup.style.pointerEvents = 'none';
+        tGroup.style.opacity = '0.3';
+        tGroup.style.pointerEvents = 'none';
+      } else {
+        vGroup.style.opacity = '1';
+        vGroup.style.pointerEvents = 'auto';
+        tGroup.style.opacity = '1';
+        tGroup.style.pointerEvents = 'auto';
+      }
+    });
+  });
+
+  function calcEpump() {
+    const vehicles = +document.getElementById('ep_veh').value;
+    const tariff = +document.getElementById('ep_tariff').value;
+
+    document.getElementById('ep_veh_val').textContent = vehicles;
+    document.getElementById('ep_tariff_val').textContent = 'Rs ' + tariff.toFixed(1);
+
+    let income, profit, payback, irr;
+
+    if (epModel === 'fico') {
+      income = 15000;
+      profit = 15000;
+      payback = 28;
+      irr = 18;
+    } else if (epModel === 'landonly') {
+      income = 20000;
+      profit = 20000;
+      payback = 0;
+      irr = 0;
+    } else {
+      // Full-stack
+      const kwhPerCharge = 14.55;
+      const revenuePerKwh = 5;
+      const dailyRevenue = vehicles * kwhPerCharge * revenuePerKwh;
+      const dailyCost = vehicles * kwhPerCharge * tariff;
+      const monthlyOpex = 8000;
+      const investment = 1700000;
+      income = dailyRevenue * 26;
+      const monthlyCost = (dailyCost * 26) + monthlyOpex;
+      profit = income - monthlyCost;
+      payback = profit > 0 ? investment / profit : Infinity;
+      irr = profit > 0 ? ((profit * 12) / investment * 100) : 0;
+    }
+
+    document.getElementById('ep_out_income').textContent = fmtRs(income);
+    document.getElementById('ep_out_profit').textContent = profit > 0 ? fmtRs(profit) : 'Loss';
+    document.getElementById('ep_out_profit').style.color = profit > 0 ? 'var(--dark)' : 'var(--danger)';
+    document.getElementById('ep_out_payback').textContent = payback === 0 ? 'Immediate' : (payback === Infinity ? 'N/A' : payback.toFixed(0) + ' mo');
+    document.getElementById('ep_out_irr').textContent = irr === 0 ? (epModel === 'landonly' ? 'N/A' : '0%') : Math.round(irr) + '%';
+  }
+  ['ep_veh','ep_tariff'].forEach(id => {
+    document.getElementById(id).addEventListener('input', calcEpump);
+  });
+  // Initialize FICO state (sliders disabled)
+  document.getElementById('ep_vehicles_group').style.opacity = '0.3';
+  document.getElementById('ep_vehicles_group').style.pointerEvents = 'none';
+  document.getElementById('ep_tariff_group').style.opacity = '0.3';
+  document.getElementById('ep_tariff_group').style.pointerEvents = 'none';
+  calcEpump();
+</script>
+</body>
+</html>
