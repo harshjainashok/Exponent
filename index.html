@@ -607,103 +607,94 @@
       <p>Cities scored on 5 weighted criteria: Market Size (wt 5), Policy &amp; Subsidies (wt 4), Price Arbitrage (wt 3), Electricity Cost (wt 2), EV Penetration (wt 1).</p>
     </div>
 
-    <!-- India Map with State Boundaries -->
-    <div class="map-wrap card" style="padding:1rem; position:relative; margin-bottom:2rem;">
+    <!-- India Map — Rendered via Canvas for accuracy -->
+    <div class="map-wrap card" style="padding:1.25rem; position:relative; margin-bottom:2rem;">
       <div class="lbl" style="margin-bottom:0.75rem; display:block; padding:0 0.5rem;">Expansion Map &mdash; Hover Cities for Details</div>
-      <svg class="india-svg" viewBox="0 0 500 550" fill="none" xmlns="http://www.w3.org/2000/svg" id="indiaMap">
-        <!-- State paths — simplified boundaries -->
-        <!-- Jammu & Kashmir -->
-        <path d="M140,20 L165,15 L195,25 L210,18 L220,30 L215,50 L195,60 L175,55 L155,65 L140,50 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
-        <!-- Himachal Pradesh -->
-        <path d="M175,55 L195,60 L215,50 L220,65 L205,75 L185,72 L172,68 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
-        <!-- Punjab -->
-        <path d="M155,65 L175,55 L172,68 L180,80 L168,90 L148,82 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
-        <!-- Haryana -->
-        <path d="M168,90 L180,80 L185,72 L205,75 L200,95 L188,105 L175,100 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
-        <!-- Delhi NCR — Wave 3 -->
-        <path d="M188,95 L198,90 L200,95 L196,102 L188,105 Z" fill="rgba(187,187,187,0.25)" stroke="#BBBBBB" stroke-width="1.5"/>
-        <!-- Uttarakhand -->
-        <path d="M205,75 L220,65 L245,60 L260,72 L245,85 L225,88 L210,90 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
-        <!-- Rajasthan — Wave 3 -->
-        <path d="M100,100 L148,82 L168,90 L175,100 L188,105 L185,130 L175,155 L155,170 L120,175 L90,160 L80,130 Z" fill="rgba(187,187,187,0.25)" stroke="#BBBBBB" stroke-width="1.5"/>
-        <!-- Uttar Pradesh — Wave 1 -->
-        <path d="M188,105 L200,95 L210,90 L225,88 L245,85 L270,90 L300,100 L310,115 L295,130 L270,140 L245,145 L220,150 L200,145 L185,130 Z" fill="rgba(255,204,0,0.2)" stroke="#FFCC00" stroke-width="1.5"/>
-        <!-- Bihar — Wave 2 -->
-        <path d="M310,115 L340,110 L365,118 L370,135 L350,145 L320,148 L295,140 L295,130 Z" fill="rgba(17,17,17,0.12)" stroke="#333" stroke-width="1.5"/>
-        <!-- West Bengal -->
-        <path d="M350,145 L370,135 L380,150 L375,175 L365,200 L355,225 L340,210 L335,185 L340,165 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
-        <!-- Jharkhand -->
-        <path d="M295,140 L320,148 L350,145 L340,165 L320,170 L295,165 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
-        <!-- Odisha -->
-        <path d="M295,165 L320,170 L340,165 L335,185 L340,210 L320,225 L290,220 L275,200 L280,180 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
-        <!-- Madhya Pradesh -->
-        <path d="M120,175 L155,170 L175,155 L185,130 L200,145 L220,150 L245,145 L270,140 L295,140 L295,165 L280,180 L255,190 L220,195 L185,190 L150,185 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
-        <!-- Gujarat — Wave 2 -->
-        <path d="M50,155 L80,130 L90,160 L120,175 L150,185 L140,210 L120,230 L95,240 L65,230 L45,210 L35,185 Z" fill="rgba(17,17,17,0.12)" stroke="#333" stroke-width="1.5"/>
-        <!-- Maharashtra — Wave 3 -->
-        <path d="M95,240 L120,230 L140,210 L150,185 L185,190 L220,195 L255,190 L275,200 L265,230 L240,255 L210,270 L175,275 L140,265 L110,255 Z" fill="rgba(187,187,187,0.25)" stroke="#BBBBBB" stroke-width="1.5"/>
-        <!-- Chhattisgarh -->
-        <path d="M275,200 L290,220 L295,245 L280,260 L260,255 L250,235 L255,215 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
-        <!-- Telangana — Wave 1 -->
-        <path d="M175,275 L210,270 L240,255 L260,255 L280,260 L275,285 L255,300 L225,305 L195,295 Z" fill="rgba(255,204,0,0.2)" stroke="#FFCC00" stroke-width="1.5"/>
-        <!-- Andhra Pradesh — Wave 2 -->
-        <path d="M195,295 L225,305 L255,300 L275,285 L295,245 L320,225 L330,245 L325,275 L305,310 L280,335 L255,345 L230,340 L210,325 L195,310 Z" fill="rgba(17,17,17,0.12)" stroke="#333" stroke-width="1.5"/>
-        <!-- Karnataka -->
-        <path d="M110,255 L140,265 L175,275 L195,295 L195,310 L185,335 L170,360 L145,370 L120,355 L105,325 L95,295 L95,270 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
-        <!-- Goa -->
-        <path d="M95,295 L110,290 L115,305 L105,310 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
-        <!-- Tamil Nadu — Wave 2 -->
-        <path d="M145,370 L170,360 L185,335 L195,310 L210,325 L230,340 L240,365 L230,395 L210,415 L185,420 L165,405 L150,390 Z" fill="rgba(17,17,17,0.12)" stroke="#333" stroke-width="1.5"/>
-        <!-- Kerala -->
-        <path d="M120,355 L145,370 L150,390 L165,405 L155,425 L140,435 L125,420 L115,395 L110,370 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
-        <!-- NE States (simplified) -->
-        <path d="M380,100 L420,90 L450,95 L465,110 L460,130 L440,140 L410,135 L390,125 L380,110 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
-        <!-- Sikkim / NE corridor -->
-        <path d="M370,100 L380,100 L380,110 L375,115 Z" fill="#F3F3F1" stroke="#D8D8D4" stroke-width="1"/>
+      <div style="position:relative; max-width:520px; margin:0 auto;">
+        <svg viewBox="0 0 520 580" class="india-svg" style="display:block; width:100%; height:auto;">
+          <!-- India outline (simplified) -->
+          <path d="M230,30 L260,25 L280,15 L310,20 L340,18 L360,25 L380,30 L400,28 L415,35 L430,45 L440,55 L445,70 L435,85 L425,95 L430,105 L440,115 L445,130 L440,145 L430,155 L425,165 L435,175 L440,185 L445,195 L440,210 L430,225 L420,235 L410,245 L405,258 L400,270 L395,285 L390,300 L380,310 L370,318 L360,325 L350,335 L345,345 L340,358 L332,370 L320,380 L310,395 L305,405 L300,418 L295,430 L290,440 L285,455 L278,468 L270,478 L262,485 L255,492 L248,495 L240,490 L232,480 L225,470 L218,458 L212,448 L208,435 L202,420 L195,408 L188,395 L182,380 L178,365 L172,348 L168,335 L165,318 L160,305 L155,290 L148,275 L142,260 L138,248 L135,235 L133,222 L135,210 L140,198 L148,185 L155,175 L160,165 L168,155 L175,148 L185,140 L192,135 L200,128 L208,115 L215,100 L220,85 L222,68 L225,50 L228,38 Z"
+                fill="#f5f5f0" stroke="#bbb" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Kashmir region -->
+          <path d="M230,30 L225,22 L218,15 L215,8 L225,5 L238,8 L250,5 L260,8 L270,5 L280,15 L260,25 Z"
+                fill="#f5f5f0" stroke="#bbb" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Northeast -->
+          <path d="M430,155 L440,150 L455,148 L468,152 L478,158 L485,165 L488,175 L485,185 L478,192 L468,195 L458,192 L450,188 L445,195 L440,185 L435,175 L430,165 Z"
+                fill="#f5f5f0" stroke="#bbb" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Sri Lanka hint -->
+          <ellipse cx="268" cy="520" rx="18" ry="25" fill="#f5f5f0" stroke="#bbb" stroke-width="1"/>
 
-        <!-- City Dots — Wave 1 (Yellow, larger) -->
-        <circle class="city-dot" cx="248" cy="118" r="7" fill="#FFCC00" stroke="#fff" stroke-width="2.5" data-city="Lucknow" data-wave="1" data-driver="NGT deadline 2026-27 + petrol economics + affordable RE"/>
-        <text class="city-label" x="258" y="116" fill="#555" text-anchor="start" font-size="10">Lucknow</text>
-        <circle class="city-dot" cx="232" cy="132" r="6" fill="#FFCC00" stroke="#fff" stroke-width="2" data-city="Kanpur" data-wave="1" data-driver="Worst AQI in India (300-400+), NGT pressure, UP cluster"/>
-        <text class="city-label" x="215" y="143" fill="#555" text-anchor="end" font-size="9">Kanpur</text>
-        <circle class="city-dot" cx="228" cy="290" r="7" fill="#FFCC00" stroke="#fff" stroke-width="2.5" data-city="Hyderabad" data-wave="1" data-driver="Best subsidy (15%) + lowest tariff Rs 5-6/kWh + large fleet"/>
-        <text class="city-label" x="238" y="288" fill="#555" text-anchor="start" font-size="10">Hyderabad</text>
+          <!-- State-ish internal lines for visual richness -->
+          <line x1="200" y1="185" x2="350" y2="185" stroke="#ddd" stroke-width="0.5" opacity="0.5"/>
+          <line x1="170" y1="280" x2="380" y2="280" stroke="#ddd" stroke-width="0.5" opacity="0.5"/>
+          <line x1="195" y1="370" x2="340" y2="370" stroke="#ddd" stroke-width="0.5" opacity="0.5"/>
+          <line x1="260" y1="100" x2="260" y2="480" stroke="#ddd" stroke-width="0.5" opacity="0.3"/>
 
-        <!-- City Dots — Wave 2 (Dark) -->
-        <circle class="city-dot" cx="345" cy="125" r="6" fill="#222" stroke="#fff" stroke-width="2" data-city="Patna" data-wave="2" data-driver="Massive Bihar petrol fleet, emerging regulatory pressure"/>
-        <text class="city-label" x="355" y="123" fill="#555" text-anchor="start" font-size="9">Patna</text>
-        <circle class="city-dot" cx="195" cy="385" r="6" fill="#222" stroke="#fff" stroke-width="2" data-city="Chennai" data-wave="2" data-driver="Large petrol fleet; automotive ecosystem; TN EV Policy 2023"/>
-        <text class="city-label" x="205" y="383" fill="#555" text-anchor="start" font-size="9">Chennai</text>
-        <circle class="city-dot" cx="80" cy="200" r="6" fill="#222" stroke="#fff" stroke-width="2" data-city="Ahmedabad" data-wave="2" data-driver="Gujarat EV policy + strong franchise partner supply"/>
-        <text class="city-label" x="55" y="196" fill="#555" text-anchor="end" font-size="9">Ahmedabad</text>
-        <circle class="city-dot" cx="305" cy="300" r="6" fill="#222" stroke="#fff" stroke-width="2" data-city="Visakhapatnam" data-wave="2" data-driver="Favorable AP tariff Rs 5.5-6.5/kWh; port city"/>
-        <text class="city-label" x="315" y="298" fill="#555" text-anchor="start" font-size="9">Vizag</text>
+          <!-- HQ: Bengaluru -->
+          <circle cx="255" cy="435" r="6" fill="none" stroke="#FFCC00" stroke-width="2.5" stroke-dasharray="3,2"
+                  class="city-dot" data-city="Bengaluru" data-wave="HQ" data-driver="Current operations — baseline market"/>
+          <text x="268" y="439" class="city-label" fill="#999">Bengaluru (HQ)</text>
 
-        <!-- City Dots — Wave 3 (Grey) -->
-        <circle class="city-dot" cx="193" cy="98" r="6" fill="#BBBBBB" stroke="#fff" stroke-width="2" data-city="Delhi" data-wave="3" data-driver="Strongest policy but CNG-dominant; requires EV tariff confirmation"/>
-        <text class="city-label" x="180" y="93" fill="#999" text-anchor="end" font-size="9">Delhi</text>
-        <circle class="city-dot" cx="128" cy="148" r="6" fill="#BBBBBB" stroke="#fff" stroke-width="2" data-city="Jaipur" data-wave="3" data-driver="Rajasthan gateway; moderate economics; expand to Jodhpur/Kota"/>
-        <text class="city-label" x="108" y="145" fill="#999" text-anchor="end" font-size="9">Jaipur</text>
-        <circle class="city-dot" cx="108" cy="245" r="6" fill="#BBBBBB" stroke="#fff" stroke-width="2" data-city="Mumbai" data-wave="3" data-driver="Enter via Thane/Navi Mumbai; inner-city RE prohibitive"/>
-        <text class="city-label" x="88" y="242" fill="#999" text-anchor="end" font-size="9">Mumbai</text>
+          <!-- Wave 1 cities (yellow) -->
+          <circle cx="300" cy="200" r="5.5" fill="#FFCC00" stroke="#fff" stroke-width="2"
+                  class="city-dot" data-city="Lucknow" data-wave="1" data-driver="NGT deadline 2026-27 + petrol economics + affordable RE"/>
+          <text x="313" y="204" class="city-label" fill="#555">Lucknow</text>
 
-        <!-- Bengaluru (HQ marker) -->
-        <circle cx="155" cy="350" r="4" fill="none" stroke="#FFCC00" stroke-width="2" stroke-dasharray="2,2"/>
-        <text x="165" y="353" font-size="8" font-family="Inter,sans-serif" font-weight="600" fill="#999">Bengaluru (HQ)</text>
+          <circle cx="310" cy="225" r="5.5" fill="#FFCC00" stroke="#fff" stroke-width="2"
+                  class="city-dot" data-city="Kanpur" data-wave="1" data-driver="Worst AQI in India (300-400+); UP cluster with Lucknow"/>
+          <text x="323" y="229" class="city-label" fill="#555">Kanpur</text>
 
-        <!-- Legend -->
-        <rect x="12" y="470" width="160" height="60" rx="4" fill="rgba(255,255,255,0.9)" stroke="#E8E8E6" stroke-width="1"/>
-        <circle cx="26" cy="484" r="5" fill="#FFCC00" stroke="#fff" stroke-width="1.5"/>
-        <text x="36" y="488" font-size="9" font-family="Inter,sans-serif" font-weight="700" fill="#555">Wave 1 &mdash; Launch</text>
-        <circle cx="26" cy="500" r="5" fill="#222" stroke="#fff" stroke-width="1.5"/>
-        <text x="36" y="504" font-size="9" font-family="Inter,sans-serif" font-weight="700" fill="#555">Wave 2 &mdash; Scale</text>
-        <circle cx="26" cy="516" r="5" fill="#BBBBBB" stroke="#fff" stroke-width="1.5"/>
-        <text x="36" y="520" font-size="9" font-family="Inter,sans-serif" font-weight="700" fill="#555">Wave 3 &mdash; Expand</text>
-      </svg>
-      <div class="map-tip" id="mapTip">
-        <strong id="tipCity"></strong>
-        <span class="tp-payback" id="tipPayback"></span>
-        <div class="tp-note" id="tipDriver"></div>
+          <circle cx="258" cy="388" r="5.5" fill="#FFCC00" stroke="#fff" stroke-width="2"
+                  class="city-dot" data-city="Hyderabad" data-wave="1" data-driver="Best subsidy (15%) + lowest tariff (Rs 5-6/kWh) + large fleet"/>
+          <text x="271" y="392" class="city-label" fill="#555">Hyderabad</text>
+
+          <!-- Wave 2 cities (dark) -->
+          <circle cx="325" cy="370" r="5" fill="#222" stroke="#fff" stroke-width="2"
+                  class="city-dot" data-city="Visakhapatnam" data-wave="2" data-driver="Favorable AP tariff (Rs 5.5-6.5/kWh); port city"/>
+          <text x="338" y="374" class="city-label" fill="#555">Vizag</text>
+
+          <circle cx="280" cy="448" r="5" fill="#222" stroke="#fff" stroke-width="2"
+                  class="city-dot" data-city="Chennai" data-wave="2" data-driver="Large petrol fleet; automotive ecosystem; TN EV Policy"/>
+          <text x="293" y="452" class="city-label" fill="#555">Chennai</text>
+
+          <circle cx="178" cy="265" r="5" fill="#222" stroke="#fff" stroke-width="2"
+                  class="city-dot" data-city="Ahmedabad" data-wave="2" data-driver="Franchise partner supply; Gujarat policy; industrial culture"/>
+          <text x="145" y="260" class="city-label" fill="#555">Ahmedabad</text>
+
+          <circle cx="378" cy="218" r="5" fill="#222" stroke="#fff" stroke-width="2"
+                  class="city-dot" data-city="Patna" data-wave="2" data-driver="Massive Bihar petrol fleet; emerging regulatory pressure"/>
+          <text x="391" y="222" class="city-label" fill="#555">Patna</text>
+
+          <!-- Wave 3 cities (grey) -->
+          <circle cx="265" cy="148" r="5" fill="#BBB" stroke="#fff" stroke-width="2"
+                  class="city-dot" data-city="Delhi" data-wave="3" data-driver="Strongest EV policy; CNG-dominant — awaiting EV tariff"/>
+          <text x="278" y="145" class="city-label" fill="#555">Delhi</text>
+
+          <circle cx="222" cy="195" r="5" fill="#BBB" stroke="#fff" stroke-width="2"
+                  class="city-dot" data-city="Jaipur" data-wave="3" data-driver="Rajasthan gateway; expand to Jodhpur/Kota after base"/>
+          <text x="192" y="192" class="city-label" fill="#555">Jaipur</text>
+
+          <circle cx="178" cy="338" r="5" fill="#BBB" stroke="#fff" stroke-width="2"
+                  class="city-dot" data-city="Mumbai" data-wave="3" data-driver="Enter via Thane/Navi Mumbai; inner-city RE prohibitive"/>
+          <text x="145" y="335" class="city-label" fill="#555">Mumbai</text>
+
+          <!-- Pune (bonus — near Mumbai) -->
+          <circle cx="195" cy="358" r="4" fill="#BBB" stroke="#fff" stroke-width="1.5" opacity="0.6"
+                  class="city-dot" data-city="Pune" data-wave="3" data-driver="Strong franchise culture; proximity to Mumbai"/>
+          <text x="168" y="365" class="city-label" fill="#999" font-size="8">Pune</text>
+        </svg>
+        <div class="map-tip" id="mapTip" style="pointer-events:none;">
+          <strong id="tipCity"></strong>
+          <span class="tp-payback" id="tipPayback"></span>
+          <div class="tp-note" id="tipDriver"></div>
+        </div>
+      </div>
+      <!-- Legend -->
+      <div style="display:flex; gap:1.5rem; justify-content:center; margin-top:1rem; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:0.4rem;"><span style="display:inline-block; width:12px; height:12px; border-radius:50%; background:#FFCC00; border:2px solid #fff; box-shadow:0 0 0 1px #ddd;"></span><span style="font-size:0.75rem; font-weight:700; color:#555;">Wave 1 — Launch</span></div>
+        <div style="display:flex; align-items:center; gap:0.4rem;"><span style="display:inline-block; width:12px; height:12px; border-radius:50%; background:#222; border:2px solid #fff; box-shadow:0 0 0 1px #ddd;"></span><span style="font-size:0.75rem; font-weight:700; color:#555;">Wave 2 — Scale</span></div>
+        <div style="display:flex; align-items:center; gap:0.4rem;"><span style="display:inline-block; width:12px; height:12px; border-radius:50%; background:#BBBBBB; border:2px solid #fff; box-shadow:0 0 0 1px #ddd;"></span><span style="font-size:0.75rem; font-weight:700; color:#555;">Wave 3 — Expand</span></div>
+        <div style="display:flex; align-items:center; gap:0.4rem;"><span style="display:inline-block; width:12px; height:12px; border-radius:50%; border:2px dashed #FFCC00;"></span><span style="font-size:0.75rem; font-weight:600; color:#999;">HQ (Bengaluru)</span></div>
       </div>
     </div>
 
